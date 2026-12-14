@@ -117,10 +117,66 @@
     .admin-card h2{font:700 30px var(--hand);margin:12px 0 8px;word-break:keep-all}
     .admin-card p{font:15px/1.9 var(--body);color:var(--graphite-2);margin:0 0 6px;word-break:keep-all}
     .admin-card .btn{margin:16px 0 22px;font-size:21px;padding:12px 24px}
+    .admin-card .pin{display:block;width:min(220px,80%);margin:18px auto 4px;padding:10px 8px;border:0;border-bottom:2.5px solid var(--graphite);background:#fff8e0aa;border-radius:6px 6px 0 0;text-align:center;font:700 30px var(--hand);letter-spacing:.35em;color:var(--graphite)}
+    .admin-card .pin:focus{outline:2px dashed var(--graphite-2);outline-offset:4px}
+    #adminLock .btn{margin:4px 0 6px}
     .admin-mark{width:46px;height:46px;margin:0 auto;-webkit-mask:var(--petals) center/100% no-repeat;mask:var(--petals) center/100% no-repeat;background:var(--wish)}
     .note{margin-top:12px;padding:14px 16px;border-radius:12px 4px 14px 6px;background:#efe6cf99;text-align:left;font:14px/1.75 var(--body);color:var(--graphite-2);word-break:keep-all}
     .note strong{font:700 17px var(--hand);color:var(--leaf-deep)}
     .note code{font:13px ui-monospace,Menlo,monospace;background:#fffbef;padding:2px 5px;border-radius:4px;word-break:break-all;user-select:all}
+
+    .admin-tools{margin:6px 0 18px;padding:16px 14px 6px;border-top:2px dashed #433c3530}
+    .admin-tools h3{font:700 23px var(--hand);margin:0 0 4px}
+    .admin-tools .btn{margin:12px 0 10px;font-size:19px}
+    .cand-card{max-width:680px;margin:0 auto 30px;padding:30px clamp(14px,4vw,28px) 18px;--tape:#f1c9cfb8;--tape-tilt:-2deg}
+    .cand-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;margin-bottom:10px}
+    .cand-head h2{font:700 25px var(--hand);margin:0}
+    .cand-head .tally strong{font-size:22px;color:var(--graphite)}
+    .cand-help{font:14px/1.7 var(--body);color:var(--graphite-2);margin:0 0 10px;word-break:keep-all}
+    .seg{display:inline-flex;gap:6px}
+    .seg button{border:1.5px solid #433c3570;border-radius:999px;background:none;padding:4px 14px;font:700 16px var(--hand);color:var(--graphite-2);cursor:pointer}
+    .seg button[aria-pressed=true]{background:var(--graphite);color:#fbf6e8;border-color:var(--graphite)}
+    .cand-list{list-style:none;margin:0;padding:0}
+    .cand-list li{border-bottom:1.5px dashed #433c3528}
+    .cand{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 4px;border:0;background:none;text-align:left;cursor:pointer;font:700 20px/1.35 var(--hand);color:var(--graphite)}
+    .cand .txt{flex:1;word-break:keep-all;overflow-wrap:anywhere}
+    .cand .tag{flex:none;min-width:52px;padding:3px 10px;border-radius:999px;border:1.5px dashed #433c3555;font-size:15px;text-align:center;color:var(--faint)}
+    .cand.on{background:#f4ecd0}
+    .cand.on .tag{border-style:solid;border-color:var(--graphite);background:#a9c48a;color:var(--graphite)}
+    .cand.picked .tag{background:var(--hope);border-color:var(--graphite);border-style:solid;color:var(--graphite)}
+    .cand:focus-visible,.pick:focus-visible{outline:2.5px dashed var(--graphite-2);outline-offset:2px}
+    .cand-empty,.pick-empty{text-align:center;font:700 19px/1.7 var(--hand);color:var(--graphite-2);padding:26px 8px;word-break:keep-all}
+
+    /* ---------- 선정 화면(태블릿) ---------- */
+    .pick-now{max-width:1100px;margin:12px auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;padding:12px 16px;border-radius:14px 6px 16px 8px;background:#dfe9cb;font:700 20px var(--hand);word-break:keep-all}
+    .pick-now strong{font-size:23px}
+    .pick-grid{max-width:1100px;margin:18px auto 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+    .pick{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:170px;padding:24px 18px 20px;border:0;background:#fffbefe8;cursor:pointer;text-align:center;color:var(--graphite)}
+    .pick::before{content:"";position:absolute;inset:0;border:2px solid #433c3570;border-radius:20px 8px 24px 10px/10px 22px 8px 20px;filter:url(#pencil-ui);pointer-events:none}
+    .pick .cat{display:inline-flex;align-items:center;gap:6px;font:700 17px var(--hand);color:var(--graphite-2)}
+    .pick .txt{font:700 clamp(25px,3.4vw,34px)/1.35 var(--hand);word-break:keep-all;overflow-wrap:anywhere}
+    .pick .badge{font:700 15px var(--hand);color:var(--graphite-2);min-height:1.2em}
+    .pick.shown{background:#eef3dc}
+    .pick.onair{background:#dfe9cb}
+    .pick.onair::before{border-color:var(--graphite);border-width:3px}
+    .pick:active{transform:scale(.985)}
+    .dialog{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#433c3566}
+    .dialog-card{width:min(560px,100%);padding:40px clamp(18px,5vw,36px) 28px;text-align:center;background:var(--card)}
+    .dialog-q{font:700 27px var(--hand);margin:0 0 14px;word-break:keep-all}
+    .dialog-text{font:700 clamp(26px,5vw,36px)/1.35 var(--hand);margin:0 0 26px;padding:16px 10px;border-radius:12px 4px 14px 6px;background:#f4ecd0;word-break:keep-all;overflow-wrap:anywhere}
+    .dialog-actions{display:flex;justify-content:center;gap:16px}
+    .dialog-actions .btn{min-width:130px;padding:14px 22px;font-size:24px}
+
+    /* ---------- 나무 화면에 크게 띄우기 ---------- */
+    .spot{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:6%;background:radial-gradient(closest-side,#f6f0e1f5 40%,#f6f0e1cc 100%)}
+    .spot-card{position:relative;max-width:100%;padding:.5em .8em .62em;text-align:center;font-size:var(--fs,48px)}
+    .spot-card::before{content:"";position:absolute;inset:0;z-index:-1;background:#fffbef;border:3px solid #433c3590;border-radius:28px 10px 34px 12px/12px 30px 10px 26px;filter:url(#pencil-ui)}
+    .spot-cat{display:inline-flex;align-items:center;gap:.3em;font:700 .42em var(--hand);color:var(--graphite-2);margin-bottom:.5em}
+    .spot-cat i{width:1.5em;height:1.5em;-webkit-mask:var(--petals) center/100% no-repeat;mask:var(--petals) center/100% no-repeat;background:var(--petal)}
+    .spot-text{margin:0;font:700 1em/1.3 var(--hand);color:var(--graphite);word-break:keep-all;overflow-wrap:anywhere}
+    .spot.in .spot-card{animation:spot-in .9s cubic-bezier(.2,.9,.3,1.15) both}
+    @keyframes spot-in{from{opacity:0;transform:scale(.72) rotate(-2deg)}to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){.spot.in .spot-card{animation:none}}
 
     /* ---------- toast ---------- */
     .toast{position:fixed;z-index:40;left:50%;bottom:26px;transform:translate(-50%,16px);padding:10px 20px;border-radius:var(--sketch);background:var(--graphite);color:#fbf6e8;font:700 18px var(--hand);opacity:0;white-space:nowrap;pointer-events:none;transition:.22s}
@@ -170,7 +226,7 @@
           <g transform="translate(82 24) scale(.7)" fill="#edbb70"><ellipse cy="-7" rx="4.5" ry="7"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(72)"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(144)"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(216)"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(288)"/><circle r="3" fill="#fbf3dc"/></g>
         </g>
         <g fill="none" stroke="#4a423a" stroke-width="1.6" stroke-linecap="round" opacity=".7" filter="url(#pencil-ui)">
-          <ellipse cx="80" cy="44" rx="46" ry="30"/><path d="M28 114 C60 106 100 106 132 114"/>
+          <path d="M35 41 A46 30 0 1 1 125 41 A26 18 0 1 1 94 72.5 A46 30 0 0 1 66 72.5 A26 18 0 1 1 35 41 Z" opacity=".55"/><path d="M28 114 C60 106 100 106 132 114"/>
         </g>
       </svg>
       <span class="kicker">WITH CARE, WITH HOPE</span>
@@ -220,6 +276,9 @@
       <div class="stage" id="stage">
         <svg id="treeArt" role="img" aria-label="연필과 크레용으로 그린 소망나무"></svg>
         <div id="flowers" aria-label="소망과 희망이 적힌 꽃"></div>
+        <div class="spot" id="spot" role="status" aria-live="polite" hidden>
+          <div class="spot-card"><span class="spot-cat"><i aria-hidden="true"></i><span id="spotCat"></span></span><p class="spot-text" id="spotText"></p></div>
+        </div>
       </div>
       <footer class="tree-foot">
         <span class="legend"><span><i class="dot" style="--c:var(--wish)"></i>소망</span><span><i class="dot" style="--c:var(--hope)"></i>희망</span><span class="live" id="live">실시간</span></span>
@@ -235,11 +294,24 @@
         <div class="title"><span class="kicker">ADMIN</span><h1 id="adminTitle">관리자 모드</h1></div>
         <div class="actions"><span class="tally"><strong id="adminTally">0</strong>송이 공개 중</span></div>
       </header>
-      <div class="admin-card sheet">
+      <form class="admin-card sheet" id="adminLock" novalidate>
+        <div class="admin-mark" aria-hidden="true"></div>
+        <h2>관리자 암호를 입력하세요</h2>
+        <p>행사 담당자만 들어갈 수 있어요.</p>
+        <input class="pin" id="adminPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" aria-label="관리자 암호">
+        <p class="form-error" id="adminPinError" role="alert"></p>
+        <button class="btn primary" type="submit">들어가기</button>
+      </form>
+      <div class="admin-card sheet" id="adminBody" hidden>
         <div class="admin-mark" aria-hidden="true"></div>
         <h2>들어온 마음을 확인하세요</h2>
         <p>응답 시트에서 모든 답변을 볼 수 있어요.<br>‘공개 여부’를 ‘비공개’로 바꾸면 그 꽃은 나무에서 사라져요.</p>
         <a class="btn primary" id="sheetLink" href="#" target="_blank" rel="noopener noreferrer">응답 시트 열기 ↗</a>
+        <div class="admin-tools">
+          <h3>소개할 소망 고르기</h3>
+          <p>아래에서 1차 후보를 추린 뒤, 태블릿에서 선정 화면을 열어 건네주세요.<br>선정 화면에서 ‘예’를 누르면 나무 화면에 크게 떠요.</p>
+          <button class="btn soft" type="button" data-go="pick">선정 화면 열기 (태블릿용) →</button>
+        </div>
         <div class="note">
           <strong>알아두세요</strong><br>
           · 새 답변은 바로 ‘공개’로 들어와요. 비공개 변경은 약 10초 안에 나무에 반영돼요.<br>
@@ -247,9 +319,47 @@
           · 행사 스크린에는 이 주소를 띄우세요: <code id="eventUrl"></code>
         </div>
       </div>
+      <div class="cand-card sheet" id="candCard" hidden>
+        <div class="cand-head">
+          <h2>1차 후보 고르기</h2>
+          <span class="tally">후보 <strong id="candCount">0</strong>개</span>
+        </div>
+        <p class="cand-help">문구를 누르면 후보가 되고, 다시 누르면 빠져요. 후보만 선정 화면에 나와요.</p>
+        <div class="seg" role="group" aria-label="보기">
+          <button type="button" data-cand-filter="all" aria-pressed="true">전체</button>
+          <button type="button" data-cand-filter="on" aria-pressed="false">후보만</button>
+        </div>
+        <ul class="cand-list" id="candList"></ul>
+        <p class="cand-empty" id="candEmpty" hidden></p>
+      </div>
+    </section>
+
+    <!-- 5. 선정 화면: 후보만 크게 보여주고, 누르면 나무 화면에 띄웁니다 -->
+    <section class="screen" id="screen-pick" aria-labelledby="pickTitle" hidden>
+      <header class="screen-head">
+        <button class="link back" type="button" data-go="admin">← 관리자</button>
+        <div class="title"><span class="kicker">OUR WISHES</span><h1 id="pickTitle">마음에 닿은 문구를 골라주세요</h1></div>
+        <div class="actions"><span class="tally">후보 <strong id="pickCount">0</strong>개</span></div>
+      </header>
+      <div class="pick-now" id="pickNow" hidden>
+        <span>지금 화면에 떠 있어요 · <strong id="pickNowText"></strong></span>
+        <button class="btn small" type="button" id="pickClear">화면에서 내리기</button>
+      </div>
+      <div class="pick-grid" id="pickGrid"></div>
+      <p class="pick-empty" id="pickEmpty" hidden>아직 후보가 없어요.<br>관리자 모드의 ‘1차 후보 고르기’에서 먼저 골라주세요.</p>
     </section>
   </main>
 
+  <div class="dialog" id="confirmDlg" role="dialog" aria-modal="true" aria-labelledby="confirmQ" hidden>
+    <div class="dialog-card sheet">
+      <p class="dialog-q" id="confirmQ">화면에 띄우시겠습니까?</p>
+      <p class="dialog-text" id="confirmText"></p>
+      <div class="dialog-actions">
+        <button class="btn" type="button" id="confirmNo">아니오</button>
+        <button class="btn primary" type="button" id="confirmYes">예</button>
+      </div>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   
@@ -282,13 +392,17 @@
     if (link && res && /^https:\/\/docs\.google\.com\//.test(res.sheetUrl || "")) link.href = res.sheetUrl;
   }
   var server = {
-    getPublicWishes: function () {
+    getBoard: function () {
       return getJson("api=list").then(function (res) {
         if (!res || !res.ok) throw new Error("list failed");
         noteSheet(res);
-        return res.wishes;
+        return { wishes: res.wishes, spotlight: res.spotlight || null };
       });
     },
+    // 관리자 기능은 암호와 함께 POST 로만 보냅니다(주소에 암호가 남지 않게).
+    adminList: function (input) { return postJson({ api: "adminList", pin: input.pin }); },
+    markWish: function (input) { return postJson({ api: "markWish", pin: input.pin, id: input.id, mark: input.mark }); },
+    setSpotlight: function (input) { return postJson({ api: "setSpotlight", pin: input.pin, id: input.id }); },
     submitWish: function (input) {
       var body = { api: "submit", wish: input.wish || "", hope: input.hope || "" };
       // POST가 막힌 환경이면 같은 내용을 GET으로 한 번 더 시도합니다(서버가 중복 저장을 막습니다).
@@ -329,7 +443,7 @@
     demo: Math.max(0, Math.min(600, parseInt(params.get("demo"), 10) || 0)),
     sheetUrl: "",
     appUrl: location.origin + location.pathname,
-    maxLength: 40,
+    maxLength: 20,
     wishes: null   // 첫 목록은 페이지가 열린 뒤 불러옵니다
   };
 })();
@@ -341,7 +455,7 @@
     var BOOT = window.SOMANAMU_BOOT || {};
     var COLORS = { "소망": "#edbb70", "희망": "#df8e98" };
     var POLL_MS = 6000;
-    var MAX_LEN = BOOT.maxLength || 40;
+    var MAX_LEN = BOOT.maxLength || 20;
     var $ = function (id) { return document.getElementById(id); };
 
     var state = {
@@ -354,6 +468,7 @@
       shapeKey: "",
       pollTimer: null,
       submitting: false,
+      spotlight: null,
     };
     // 서버가 첫 목록을 함께 준 경우에만 '이미 본 꽃'을 압니다. 아니면 첫 조회 때 채웁니다.
     state.knownIds = Array.isArray(BOOT.wishes) ? new Set(state.wishes.map(function (w) { return w.id; })) : null;
@@ -372,16 +487,156 @@
     function go(name, opts) {
       opts = opts || {};
       if (!$("screen-" + name)) name = "entry";
+      if (name === "pick" && !admin.pin) { admin.after = "pick"; name = "admin"; }   // 암호 먼저
       if (state.screen === name) return;
       state.screen = name;
-      ["entry", "write", "tree", "admin"].forEach(function (key) { $("screen-" + key).hidden = key !== name; });
+      ["entry", "write", "tree", "admin", "pick"].forEach(function (key) { $("screen-" + key).hidden = key !== name; });
       if (hasHistory && opts.push !== false) google.script.history.push({ page: name }, { page: name });
       window.scrollTo(0, 0);
-      if (name === "tree") { startPolling(); requestAnimationFrame(function () { renderTree(); }); }
+      if (name === "tree") { startPolling(); requestAnimationFrame(function () { renderTree(); fitSpotlight(); }); }
       else stopPolling();
       if (name === "write") setTimeout(function () { $("wishInput").focus({ preventScroll: true }); }, 60);
-      if (name === "admin") { $("adminTally").textContent = String(state.wishes.length); refresh(); }
+      if (name === "admin") { $("adminTally").textContent = String(state.wishes.length); refresh(); showAdminLock(); }
+      if (name === "admin" || name === "pick") startAdminPolling(); else stopAdminPolling();
+      if (name !== "pick") closeConfirm();
     }
+
+    /* ---------- 관리자: 암호, 1차 후보, 선정 화면 ---------- */
+    // 암호는 서버가 확인합니다. 맞으면 이 탭을 닫을 때까지 기억합니다.
+    var CANDIDATE = "후보", PICKED = "선정";
+    var admin = { pin: "", list: [], spotlight: null, filter: "all", after: "", timer: null, busy: false };
+    try { admin.pin = sessionStorage.getItem("somanamu-admin-pin") || ""; } catch (e) {}
+
+    function showAdminLock() {
+      var ok = !!admin.pin;
+      $("adminLock").hidden = ok; $("adminBody").hidden = !ok; $("candCard").hidden = !ok;
+      if (!ok) { $("adminPin").value = ""; $("adminPinError").textContent = ""; setTimeout(function () { $("adminPin").focus({ preventScroll: true }); }, 60); }
+    }
+    function forgetPin() {
+      admin.pin = ""; admin.list = [];
+      try { sessionStorage.removeItem("somanamu-admin-pin"); } catch (e) {}
+    }
+    /** 관리자 응답을 받아 화면에 반영합니다. 암호가 거절되면 다시 잠급니다. */
+    function applyAdmin(res) {
+      if (!res || !res.ok) {
+        if (res && res.denied) { forgetPin(); if (state.screen === "pick") go("admin"); else if (state.screen === "admin") showAdminLock(); }
+        return false;
+      }
+      admin.list = Array.isArray(res.wishes) ? res.wishes : [];
+      admin.spotlight = res.spotlight || null;
+      if (/^https:\/\/docs\.google\.com\//.test(res.sheetUrl || "")) $("sheetLink").href = res.sheetUrl;
+      renderCandidates(); renderPick();
+      return true;
+    }
+    function adminCall(name, extra) {
+      var arg = { pin: admin.pin };
+      Object.keys(extra || {}).forEach(function (k) { arg[k] = extra[k]; });
+      return api(name, arg).then(function (res) {
+        if (!applyAdmin(res) && !(res && res.denied)) toast((res && res.message) || "반영하지 못했어요. 다시 눌러주세요.");
+        return res;
+      }, function () { toast("연결이 잠시 불안정해요. 다시 눌러주세요."); });
+    }
+    function startAdminPolling() {
+      stopAdminPolling();
+      if (!admin.pin) return;
+      adminCall("adminList");
+      admin.timer = setInterval(function () { if (!document.hidden && admin.pin && !admin.busy) api("adminList", { pin: admin.pin }).then(function (res) { if (!admin.busy) applyAdmin(res); }, function () {}); }, 8000);
+    }
+    function stopAdminPolling() { if (admin.timer) clearInterval(admin.timer); admin.timer = null; }
+
+    $("adminLock").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var pin = $("adminPin").value.trim();
+      if (!pin) { $("adminPin").focus(); return; }
+      $("adminPinError").textContent = "확인하는 중…";
+      api("adminList", { pin: pin }).then(function (res) {
+        if (!res || !res.ok) { $("adminPinError").textContent = (res && res.message) || "암호가 맞지 않아요."; $("adminPin").value = ""; $("adminPin").focus(); return; }
+        admin.pin = pin;
+        try { sessionStorage.setItem("somanamu-admin-pin", pin); } catch (e2) {}
+        $("adminPinError").textContent = "";
+        applyAdmin(res); showAdminLock(); startAdminPolling();
+        if (admin.after) { var next = admin.after; admin.after = ""; go(next); }
+      }, function () { $("adminPinError").textContent = "연결이 잠시 불안정해요. 다시 눌러주세요."; });
+    });
+
+    function dot(category) { var i = document.createElement("i"); i.className = "dot"; i.style.setProperty("--c", COLORS[category] || COLORS["소망"]); i.setAttribute("aria-hidden", "true"); return i; }
+    function span(cls, text) { var el = document.createElement("span"); el.className = cls; el.textContent = text; return el; }
+
+    function renderCandidates() {
+      var marked = admin.list.filter(function (w) { return w.mark === CANDIDATE || w.mark === PICKED; });
+      $("candCount").textContent = String(marked.length);
+      var rows = admin.filter === "on" ? marked : admin.list;
+      var list = $("candList"); list.textContent = "";
+      rows.forEach(function (w) {
+        var li = document.createElement("li"), b = document.createElement("button");
+        b.type = "button"; b.className = "cand" + (w.mark ? " on" : "") + (w.mark === PICKED ? " picked" : "");
+        b.setAttribute("data-cand", w.id); b.setAttribute("aria-pressed", w.mark ? "true" : "false");
+        b.appendChild(dot(w.category)); b.appendChild(span("txt", w.text)); b.appendChild(span("tag", w.mark || "＋"));
+        li.appendChild(b); list.appendChild(li);
+      });
+      var empty = $("candEmpty");
+      empty.hidden = rows.length > 0;
+      empty.textContent = admin.list.length ? "아직 고른 후보가 없어요." : "아직 들어온 문구가 없어요.";
+    }
+    $("candList").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-cand]"); if (!b) return;
+      var id = b.getAttribute("data-cand");
+      var item = admin.list.filter(function (w) { return w.id === id; })[0]; if (!item) return;
+      var next = item.mark ? "" : CANDIDATE;
+      item.mark = next; renderCandidates(); renderPick();      // 먼저 화면에 반영하고 서버에 저장
+      admin.busy = true;
+      adminCall("markWish", { id: id, mark: next }).then(function () { admin.busy = false; });
+    });
+    document.addEventListener("click", function (e) {
+      var f = e.target.closest("[data-cand-filter]"); if (!f) return;
+      admin.filter = f.getAttribute("data-cand-filter");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-cand-filter]"), function (el) { el.setAttribute("aria-pressed", el === f ? "true" : "false"); });
+      renderCandidates();
+    });
+
+    function renderPick() {
+      var rows = admin.list.filter(function (w) { return w.mark === CANDIDATE || w.mark === PICKED; });
+      var liveId = admin.spotlight && admin.spotlight.id;
+      $("pickCount").textContent = String(rows.length);
+      $("pickEmpty").hidden = rows.length > 0;
+      var grid = $("pickGrid"); grid.textContent = "";
+      rows.forEach(function (w) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "pick" + (w.mark === PICKED ? " shown" : "") + (w.id === liveId ? " onair" : "");
+        b.setAttribute("data-pick", w.id);
+        var cat = span("cat", ""); cat.appendChild(dot(w.category)); cat.appendChild(document.createTextNode(w.category));
+        b.appendChild(cat); b.appendChild(span("txt", w.text));
+        b.appendChild(span("badge", w.id === liveId ? "지금 화면에 떠 있어요" : (w.mark === PICKED ? "소개했어요 ✓" : "")));
+        grid.appendChild(b);
+      });
+      $("pickNow").hidden = !admin.spotlight;
+      $("pickNowText").textContent = admin.spotlight ? admin.spotlight.text : "";
+    }
+    var confirmId = "";
+    function closeConfirm() { $("confirmDlg").hidden = true; confirmId = ""; }
+    $("pickGrid").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-pick]"); if (!b) return;
+      var id = b.getAttribute("data-pick");
+      var item = admin.list.filter(function (w) { return w.id === id; })[0]; if (!item) return;
+      confirmId = id;
+      $("confirmText").textContent = item.text;
+      $("confirmDlg").hidden = false;
+      $("confirmYes").focus();
+    });
+    $("confirmNo").addEventListener("click", closeConfirm);
+    $("confirmDlg").addEventListener("click", function (e) { if (e.target === $("confirmDlg")) closeConfirm(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("confirmDlg").hidden) closeConfirm(); });
+    $("confirmYes").addEventListener("click", function () {
+      var id = confirmId; if (!id) return;
+      closeConfirm();
+      admin.busy = true;
+      adminCall("setSpotlight", { id: id }).then(function (res) { admin.busy = false; if (res && res.ok) toast("화면에 띄웠어요"); });
+    });
+    $("pickClear").addEventListener("click", function () {
+      admin.busy = true;
+      adminCall("setSpotlight", { id: "" }).then(function (res) { admin.busy = false; if (res && res.ok) toast("화면에서 내렸어요"); });
+    });
+
     if (hasHistory) google.script.history.setChangeHandler(function (e) {
       var page = (e.state && e.state.page) || (e.location && e.location.parameter && e.location.parameter.page) || "entry";
       go(page, { push: false });
@@ -443,7 +698,33 @@
       if (state.screen === "tree") renderFlowers();
     }
     function refresh() {
-      return api("getPublicWishes").then(function (list) { setLive(true); applyWishes(list); }).catch(function () { setLive(false); });
+      return api("getBoard").then(function (board) {
+        if (!board || !Array.isArray(board.wishes)) throw new Error("bad board");
+        setLive(true); applyWishes(board.wishes); showSpotlight(board.spotlight);
+      }).catch(function () { setLive(false); });
+    }
+
+    /* ---------- 선정된 문구를 나무 화면에 크게 ---------- */
+    function showSpotlight(sp) {
+      var el = $("spot");
+      state.spotlight = sp && sp.id && sp.text ? sp : null;
+      if (!state.spotlight) { el.hidden = true; el.removeAttribute("data-key"); return; }
+      var key = sp.id + ":" + sp.at;
+      if (el.getAttribute("data-key") === key) return;     // 이미 떠 있는 문구
+      el.setAttribute("data-key", key);
+      $("spotCat").textContent = sp.category === "희망" ? "희망" : "소망";
+      $("spotText").textContent = sp.text;
+      el.style.setProperty("--petal", COLORS[sp.category] || COLORS["소망"]);
+      el.hidden = false;
+      fitSpotlight();
+      el.classList.remove("in"); void el.offsetWidth; el.classList.add("in");
+    }
+    function fitSpotlight() {
+      if (!state.spotlight) return;
+      var stage = $("stage"), W = stage.clientWidth, H = stage.clientHeight, len = state.spotlight.text.length;
+      // 한 줄에 8~10자쯤 들어가게: 짧은 문구는 더 크게, 높이도 넘지 않게
+      var fs = clamp(Math.min(W * 0.84 / Math.max(5.5, Math.min(len, 10) * 1.02), H * 0.17), 24, 190);
+      $("spot").style.setProperty("--fs", fs.toFixed(1) + "px");
     }
     function setLive(ok) {
       var live = $("live");
@@ -714,7 +995,7 @@
     var resizeTimer;
     window.addEventListener("resize", function () {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () { if (state.screen === "tree") renderTree(); }, 120);
+      resizeTimer = setTimeout(function () { if (state.screen === "tree") { renderTree(); fitSpotlight(); } }, 120);
     });
 
     /* ---------- 전체보기 ---------- */
@@ -747,6 +1028,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (state.screen === "tree") renderFlowers(); });
 
     go(BOOT.page || "entry", { push: false });
+    if (BOOT.spotlight) showSpotlight(BOOT.spotlight);
   })();
   </script>
 </body>
