@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="신입간호사들의 소망과 희망이 꽃으로 피어나는 나무">
+  <title>우리의 소망나무</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#f6f0e1;--paper-2:#efe6d0;--card:#fffbef;
+      --graphite:#433c35;--graphite-2:#6d645a;--faint:#9a8f82;
+      --leaf:#8fae6c;--leaf-deep:#5f7b47;--leaf-ink:#4f6a3a;
+      --wish:#edbb70;--hope:#df8e98;--hope-ink:#b8606e;
+      --hand:"Gaegu","Gowun Dodum",system-ui,sans-serif;--body:"Gowun Dodum",system-ui,sans-serif;
+      --sketch:255px 18px 225px 18px/18px 225px 18px 255px;
+      --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .32 0 0 0 0 .24 0 0 0 .5 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      --fibers:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .48 0 0 0 0 .36 1.6 0 0 0 -.95'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+      --petals:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='c' x='-15%25' y='-15%25' width='130%25' height='130%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='2' seed='4' result='w'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='w' scale='8' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .2' numOctaves='2' seed='9' result='g'/%3E%3CfeColorMatrix in='g' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 0 0 0 2.45' result='ga'/%3E%3CfeComposite in='d' in2='ga' operator='in'/%3E%3C/filter%3E%3Cg filter='url(%23c)'%3E%3Cellipse cx='50' cy='27' rx='16' ry='23'/%3E%3Cellipse cx='50' cy='27' rx='16' ry='23' transform='rotate(72 50 50)'/%3E%3Cellipse cx='50' cy='27' rx='16' ry='23' transform='rotate(144 50 50)'/%3E%3Cellipse cx='50' cy='27' rx='16' ry='23' transform='rotate(216 50 50)'/%3E%3Cellipse cx='50' cy='27' rx='16' ry='23' transform='rotate(288 50 50)'/%3E%3C/g%3E%3C/svg%3E");
+      --petal-lines:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='p' x='-15%25' y='-15%25' width='130%25' height='130%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='2' seed='4' result='w'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='w' scale='8' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cg filter='url(%23p)' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M38 40 C30 18 40 4 50 4 C60 4 70 18 62 40'/%3E%3Cpath d='M38 40 C30 18 40 4 50 4 C60 4 70 18 62 40' transform='rotate(72 50 50)'/%3E%3Cpath d='M38 40 C30 18 40 4 50 4 C60 4 70 18 62 40' transform='rotate(144 50 50)'/%3E%3Cpath d='M38 40 C30 18 40 4 50 4 C60 4 70 18 62 40' transform='rotate(216 50 50)'/%3E%3Cpath d='M38 40 C30 18 40 4 50 4 C60 4 70 18 62 40' transform='rotate(288 50 50)'/%3E%3C/g%3E%3C/svg%3E");
+      --rule:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3 C60 1 120 5 200 3 S340 1 399 4' fill='none' stroke='%23433c35' stroke-width='1.4' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E");
+    }
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    html,body{margin:0;min-height:100%}
+    body{background:var(--paper);color:var(--graphite);font-family:var(--body);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+    body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:var(--fibers),var(--grain);background-size:420px 420px,260px 260px;opacity:.55;mix-blend-mode:multiply}
+    main{position:relative;z-index:1}
+    .svg-defs{position:absolute;width:0;height:0;overflow:hidden}
+    button{font:inherit;color:inherit}
+    a{color:inherit}
+
+    /* ---------- shared hand-drawn pieces ---------- */
+    .kicker{font:700 13px/1 var(--hand);letter-spacing:.16em;color:var(--leaf-deep)}
+    .link{border:0;background:none;padding:4px 2px;cursor:pointer;color:var(--graphite-2);font:700 17px var(--hand);text-decoration:none}
+    .link:hover,.link:focus-visible{color:var(--graphite);text-decoration:underline wavy #c9b48a 1.5px;text-underline-offset:5px;outline:none}
+    .btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;background:none;cursor:pointer;padding:10px 18px;font:700 18px var(--hand);color:var(--graphite);text-decoration:none;white-space:nowrap}
+    .btn::before{content:"";position:absolute;inset:0;z-index:-1;border:2px solid var(--graphite);border-radius:var(--sketch);background:var(--fill,#fbf6e8);filter:url(#pencil-ui);transition:transform .18s}
+    .btn:hover::before,.btn:focus-visible::before{transform:rotate(-1.2deg) scale(1.03)}
+    .btn:focus-visible{outline:none}.btn:focus-visible::before{border-color:var(--leaf-deep);border-width:3px}
+    .btn.primary{--fill:#a9c48a}
+    .btn.soft{--fill:#dfe9cb}
+    .btn.small{padding:7px 14px;font-size:16px}
+    .btn[disabled]{cursor:progress;opacity:.7}
+    .sheet{position:relative;background:#fffbefe8}
+    .sheet::before{content:"";position:absolute;inset:0;border:2px solid #433c3560;border-radius:20px 8px 24px 10px/10px 22px 8px 20px;filter:url(#pencil-ui);pointer-events:none}
+    .sheet::after{content:"";position:absolute;top:-14px;left:50%;width:128px;height:28px;transform:translateX(-50%) rotate(var(--tape-tilt,-2deg));background:var(--tape,#e8d9a8b8);pointer-events:none}
+    .screen-head{max-width:1900px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;min-height:72px;padding-bottom:10px;position:relative}
+    .screen-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--rule) center/100% 100% no-repeat}
+    .screen-head .title{text-align:center}
+    .screen-head h1{font:700 clamp(28px,3.4vw,44px)/1.1 var(--hand);margin:6px 0 0}
+    .screen-head .actions{justify-self:end;display:flex;align-items:center;gap:10px}
+    .screen{min-height:100vh;min-height:100dvh;padding:16px clamp(14px,3vw,44px) 18px}
+
+    /* ---------- entry ---------- */
+    .entry{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 22px;position:relative}
+    .entry-art{width:min(230px,58vw);height:auto;margin-bottom:6px;animation:sketch-in .9s ease both}
+    .entry h1{font:700 clamp(40px,7vw,76px)/1.15 var(--hand);letter-spacing:-.02em;margin:14px 0 16px}
+    .entry h1 em{font-style:normal;color:#6f9150;background:linear-gradient(transparent 62%,#f3d98f99 62%,#f3d98f99 88%,transparent 88%);padding:0 .12em}
+    .entry p{font:16px/1.9 var(--body);color:var(--graphite-2);margin:0 0 30px;word-break:keep-all}
+    .entry .btn.primary{min-width:230px;justify-content:space-between;padding:15px 26px;font-size:25px}
+    .entry .go-tree{margin-top:20px}
+    .entry .go-admin{position:absolute;right:22px;bottom:18px;font-size:14px;color:var(--faint)}
+
+    /* ---------- write ---------- */
+    .write-card{max-width:600px;margin:34px auto 20px;padding:38px clamp(20px,5vw,44px) 30px}
+    .write-card .lead{margin:0 0 22px;text-align:center;font:15px/1.8 var(--body);color:var(--graphite-2);word-break:keep-all}
+    .field{display:block;margin:0 0 22px}
+    .field-top{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+    .dot{width:20px;height:20px;flex:none;-webkit-mask:var(--petals) center/100% no-repeat;mask:var(--petals) center/100% no-repeat;background:var(--c)}
+    .field-name{font:700 24px var(--hand)}
+    .field-hint{font:14px var(--body);color:var(--faint);word-break:keep-all}
+    .field textarea{display:block;width:100%;min-height:86px;resize:none;border:0;padding:6px 4px 4px;background:transparent repeating-linear-gradient(transparent 0 38px,#433c3530 38px 39.5px);line-height:39.5px;font:700 24px/39.5px var(--hand);color:var(--graphite);outline:none;word-break:keep-all}
+    .field textarea::placeholder{color:#b5aa9b;font-weight:400}
+    .field textarea:focus{background-color:#fff8e0aa;border-radius:6px}
+    .count{display:block;text-align:right;font:700 14px var(--hand);color:var(--faint)}
+    .count.full{color:var(--hope-ink)}
+    .privacy{margin:4px 0 18px;padding:12px 14px;border-radius:12px 4px 14px 6px;background:#efe6cf99;font:14px/1.7 var(--body);color:var(--graphite-2);word-break:keep-all}
+    .form-error{min-height:1.5em;margin:0 0 8px;text-align:center;font:700 17px var(--hand);color:var(--hope-ink)}
+    .submit-row{display:flex;justify-content:center}
+    .submit-row .btn{min-width:220px;padding:14px 26px;font-size:24px}
+
+    /* ---------- tree ---------- */
+    .tree-screen{display:flex;flex-direction:column}
+    .tally{display:flex;align-items:baseline;gap:6px;font:700 15px var(--hand);color:var(--graphite-2);white-space:nowrap}
+    .tally strong{font:700 34px var(--hand);color:#c26f7c}
+    .legend{display:flex;gap:12px;font:700 15px var(--hand);color:var(--graphite-2);white-space:nowrap}
+    .legend span{display:inline-flex;align-items:center;gap:5px}.legend .dot{width:16px;height:16px}
+    .stage{position:relative;flex:1;width:100%;max-width:1900px;min-height:380px;margin:12px auto 0;overflow:hidden}
+    .stage::after{content:"";position:absolute;inset:2px;border:2px solid #433c3550;border-radius:28px 10px 34px 12px/12px 30px 10px 26px;filter:url(#pencil-ui);pointer-events:none;z-index:5}
+    #treeArt{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+    #flowers{position:absolute;inset:0;z-index:3}
+    .tree-foot{max-width:1900px;width:100%;margin:8px auto 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .live{display:inline-flex;align-items:center;gap:6px;font:700 15px var(--hand);color:var(--leaf-deep)}
+    .live::before{content:"";width:10px;height:10px;border-radius:48% 52% 45% 55%;background:#8fae6c;animation:breathe 2.4s ease-in-out infinite}
+    .live.off{color:var(--faint)}.live.off::before{background:#c9bfae;animation:none}
+    .exit-full{display:none;position:fixed;z-index:30;top:16px;right:18px}
+    .tree-screen.is-full,.tree-screen:fullscreen{position:fixed;inset:0;z-index:20;padding:0;background:var(--paper) var(--fibers);background-size:420px 420px}
+    .tree-screen.is-full .screen-head,.tree-screen:fullscreen .screen-head,.tree-screen.is-full .tree-foot,.tree-screen:fullscreen .tree-foot{display:none}
+    .tree-screen.is-full .stage,.tree-screen:fullscreen .stage{max-width:none;margin:0;height:100%}
+    .tree-screen.is-full .stage::after,.tree-screen:fullscreen .stage::after{display:none}
+    .tree-screen.is-full .exit-full,.tree-screen:fullscreen .exit-full{display:inline-flex}
+
+    /* crayon blossoms */
+    .flower{position:absolute;width:var(--s);height:var(--s);display:grid;place-items:center;pointer-events:none}
+    .flower i{position:absolute;inset:0;transform:rotate(var(--turn,0deg))}
+    .flower .petals{-webkit-mask:var(--petals) center/100% 100% no-repeat;mask:var(--petals) center/100% 100% no-repeat;background:var(--petal)}
+    .flower .lines{-webkit-mask:var(--petal-lines) center/100% 100% no-repeat;mask:var(--petal-lines) center/100% 100% no-repeat;background:color-mix(in srgb,var(--petal),#3b2b22 55%);opacity:.75}
+    .flower .label{position:relative;z-index:2;width:var(--lw);max-height:var(--lh);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:1px 2px;border-radius:44% 48% 42% 50%/50% 44% 52% 46%;background:#fffaedc8;color:#2f2924;font:700 var(--fs)/1.12 var(--hand);text-align:center;word-break:keep-all;overflow-wrap:anywhere;transform:rotate(var(--tilt,0deg))}
+    .flower.fresh{z-index:8;animation:fall 1.9s cubic-bezier(.18,.72,.25,1.12) var(--delay,0ms) both}
+    .flower.fresh::after{content:"";position:absolute;inset:-8%;z-index:0;-webkit-mask:var(--petals) center/100% 100% no-repeat;mask:var(--petals) center/100% 100% no-repeat;background:var(--petal);opacity:.6;animation:glow .7s ease-in-out calc(var(--delay,0ms) + 1.9s) 6 alternate both}
+
+    /* ---------- admin ---------- */
+    .admin-card{max-width:680px;margin:7vh auto 20px;padding:44px clamp(18px,5vw,34px) 32px;text-align:center;--tape:#c9dcb0b8;--tape-tilt:2deg}
+    .admin-card h2{font:700 30px var(--hand);margin:12px 0 8px;word-break:keep-all}
+    .admin-card p{font:15px/1.9 var(--body);color:var(--graphite-2);margin:0 0 6px;word-break:keep-all}
+    .admin-card .btn{margin:16px 0 22px;font-size:21px;padding:12px 24px}
+    .admin-mark{width:46px;height:46px;margin:0 auto;-webkit-mask:var(--petals) center/100% no-repeat;mask:var(--petals) center/100% no-repeat;background:var(--wish)}
+    .note{margin-top:12px;padding:14px 16px;border-radius:12px 4px 14px 6px;background:#efe6cf99;text-align:left;font:14px/1.75 var(--body);color:var(--graphite-2);word-break:keep-all}
+    .note strong{font:700 17px var(--hand);color:var(--leaf-deep)}
+    .note code{font:13px ui-monospace,Menlo,monospace;background:#fffbef;padding:2px 5px;border-radius:4px;word-break:break-all;user-select:all}
+
+    /* ---------- toast ---------- */
+    .toast{position:fixed;z-index:40;left:50%;bottom:26px;transform:translate(-50%,16px);padding:10px 20px;border-radius:var(--sketch);background:var(--graphite);color:#fbf6e8;font:700 18px var(--hand);opacity:0;white-space:nowrap;pointer-events:none;transition:.22s}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+
+    @keyframes sketch-in{from{opacity:0;transform:translateY(8px) rotate(-2deg)}to{opacity:1;transform:none}}
+    @keyframes breathe{50%{transform:scale(1.3);opacity:.6}}
+    @keyframes fall{0%{opacity:0;transform:translateY(var(--fall)) rotate(-20deg) scale(.75)}65%{opacity:1;transform:translateY(-6px) rotate(5deg) scale(1.12)}82%{transform:translateY(2px) rotate(-2deg) scale(.97)}100%{opacity:1;transform:none}}
+    @keyframes glow{from{opacity:.3;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--petal))}to{opacity:.95;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px var(--petal)) drop-shadow(0 0 22px var(--petal))}}
+    @media (prefers-reduced-motion:reduce){.flower.fresh{animation-duration:.01ms}.flower.fresh::after{animation:none;opacity:.8;filter:drop-shadow(0 0 6px var(--petal))}.live::before,.entry-art{animation:none}}
+
+    @media (max-width:760px){
+      .screen{padding:12px}
+      .screen-head{grid-template-columns:1fr auto;gap:4px 8px;min-height:0}
+      .screen-head .back{grid-column:1;grid-row:1;justify-self:start}
+      .screen-head .title{grid-column:1;grid-row:2;text-align:left}
+      .screen-head .actions{grid-column:2;grid-row:1/3;gap:6px}
+      .screen-head h1{font-size:clamp(25px,7vw,32px);white-space:nowrap}
+      .screen-head .tally{display:none}
+      .btn.small{padding:6px 10px;font-size:15px}
+      .stage{min-height:0}
+      .legend{font-size:14px}
+      .write-card{margin-top:26px}
+      .field-name{font-size:22px}
+      .field textarea{font-size:22px}
+    }
+    @media (max-width:360px){.screen-head .actions{flex-wrap:wrap;justify-content:flex-end}.btn.small{padding:6px 8px;font-size:14px}.screen-head h1{font-size:24px}.tree-foot{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <filter id="pencil-ui" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="crayon-ui" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="6" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="2" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3 0 0 0 2.35" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter>
+  </svg>
+
+  <main>
+    <!-- 1. 입장 -->
+    <section class="screen entry" id="screen-entry" aria-labelledby="entryTitle">
+      <svg class="entry-art" viewBox="0 0 160 120" aria-hidden="true">
+        <g filter="url(#crayon-ui)">
+          <path d="M80 112 C79 92 81 78 80 62" stroke="#a47552" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M80 82 C70 74 62 70 52 70 M80 74 C90 66 98 62 108 63" stroke="#a47552" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="80" cy="44" rx="46" ry="30" fill="#bcd394"/>
+          <ellipse cx="50" cy="58" rx="26" ry="18" fill="#c7daa0"/><ellipse cx="110" cy="58" rx="26" ry="18" fill="#c7daa0"/>
+          <g transform="translate(62 38)" fill="#df8e98"><ellipse cy="-7" rx="4.5" ry="7"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(72)"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(144)"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(216)"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(288)"/><circle r="3" fill="#fbf3dc"/></g>
+          <g transform="translate(98 48) scale(.85)" fill="#edbb70"><ellipse cy="-7" rx="4.5" ry="7"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(72)"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(144)"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(216)"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(288)"/><circle r="3" fill="#fbf3dc"/></g>
+          <g transform="translate(82 24) scale(.7)" fill="#edbb70"><ellipse cy="-7" rx="4.5" ry="7"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(72)"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(144)"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(216)"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(288)"/><circle r="3" fill="#fbf3dc"/></g>
+        </g>
+        <g fill="none" stroke="#4a423a" stroke-width="1.6" stroke-linecap="round" opacity=".7" filter="url(#pencil-ui)">
+          <ellipse cx="80" cy="44" rx="46" ry="30"/><path d="M28 114 C60 106 100 106 132 114"/>
+        </g>
+      </svg>
+      <span class="kicker">WITH CARE, WITH HOPE</span>
+      <h1 id="entryTitle">우리의 마음이<br><em>꽃으로 피어나는 곳</em></h1>
+      <p>신입간호사로 첫걸음을 내딛는 마음을 남겨주세요.<br>여러분의 소망과 희망이 모여 나무를 가득 채웁니다.</p>
+      <button class="btn primary" type="button" data-go="write"><span>입장하기</span><span aria-hidden="true">→</span></button>
+      <button class="link go-tree" type="button" data-go="tree">피어난 소망나무 보기 ↓</button>
+      <button class="link go-admin" type="button" data-go="admin">관리자 모드</button>
+    </section>
+
+    <!-- 2. 남기기 -->
+    <section class="screen" id="screen-write" aria-labelledby="writeTitle" hidden>
+      <header class="screen-head">
+        <button class="link back" type="button" data-go="entry">← 처음으로</button>
+        <div class="title"><span class="kicker">WITH CARE, WITH HOPE</span><h1 id="writeTitle">소망 한 송이 남기기</h1></div>
+        <div class="actions"></div>
+      </header>
+      <form class="write-card sheet" id="writeForm" novalidate>
+        <p class="lead">한 칸만 적어도 괜찮아요. 적은 마음은 나무에 꽃으로 피어나요.</p>
+        <label class="field">
+          <span class="field-top"><span class="dot" style="--c:var(--wish)"></span><span class="field-name">나의 소망</span><span class="field-hint">간호사로서 이루고 싶은 꿈</span></span>
+          <textarea id="wishInput" name="wish" rows="2" placeholder="예) 환자 곁을 든든하게 지키는 간호사"></textarea>
+          <span class="count" id="wishCount"></span>
+        </label>
+        <label class="field">
+          <span class="field-top"><span class="dot" style="--c:var(--hope)"></span><span class="field-name">나의 희망</span><span class="field-hint">앞으로의 나에게 바라는 마음</span></span>
+          <textarea id="hopeInput" name="hope" rows="2" placeholder="예) 지치지 않고 오래 웃으며 일하기"></textarea>
+          <span class="count" id="hopeCount"></span>
+        </label>
+        <p class="privacy">이름이나 연락처는 적지 말아주세요. 남긴 문구는 모두가 보는 나무에 공개돼요.</p>
+        <p class="form-error" id="formError" role="alert"></p>
+        <div class="submit-row"><button class="btn primary" id="submitBtn" type="submit">꽃 피우기 ✿</button></div>
+      </form>
+    </section>
+
+    <!-- 3. 나무 -->
+    <section class="screen tree-screen" id="screen-tree" aria-labelledby="treeTitle" hidden>
+      <header class="screen-head">
+        <button class="link back" type="button" data-go="entry">← 처음으로</button>
+        <div class="title"><span class="kicker">WE GROW TOGETHER</span><h1 id="treeTitle">우리의 소망나무</h1></div>
+        <div class="actions">
+          <span class="tally"><strong id="tally">0</strong>송이</span>
+          <button class="btn small soft" type="button" id="fullBtn">전체보기</button>
+          <button class="btn small" type="button" data-go="write">남기기</button>
+        </div>
+      </header>
+      <div class="stage" id="stage">
+        <svg id="treeArt" role="img" aria-label="연필과 크레용으로 그린 소망나무"></svg>
+        <div id="flowers" aria-label="소망과 희망이 적힌 꽃"></div>
+      </div>
+      <footer class="tree-foot">
+        <span class="legend"><span><i class="dot" style="--c:var(--wish)"></i>소망</span><span><i class="dot" style="--c:var(--hope)"></i>희망</span><span class="live" id="live">실시간</span></span>
+        <button class="link" type="button" data-go="admin">관리자 모드</button>
+      </footer>
+      <button class="btn small exit-full" type="button" id="exitFullBtn">전체보기 끝내기 ×</button>
+    </section>
+
+    <!-- 4. 관리자 -->
+    <section class="screen" id="screen-admin" aria-labelledby="adminTitle" hidden>
+      <header class="screen-head">
+        <button class="link back" type="button" data-go="tree">← 소망나무로</button>
+        <div class="title"><span class="kicker">ADMIN</span><h1 id="adminTitle">관리자 모드</h1></div>
+        <div class="actions"><span class="tally"><strong id="adminTally">0</strong>송이 공개 중</span></div>
+      </header>
+      <div class="admin-card sheet">
+        <div class="admin-mark" aria-hidden="true"></div>
+        <h2>들어온 마음을 확인하세요</h2>
+        <p>응답 시트에서 모든 답변을 볼 수 있어요.<br>‘공개 여부’를 ‘비공개’로 바꾸면 그 꽃은 나무에서 사라져요.</p>
+        <a class="btn primary" id="sheetLink" href="#" target="_blank" rel="noopener noreferrer">응답 시트 열기 ↗</a>
+        <div class="note">
+          <strong>알아두세요</strong><br>
+          · 새 답변은 바로 ‘공개’로 들어와요. 비공개 변경은 약 10초 안에 나무에 반영돼요.<br>
+          · 시트는 공유 설정에 추가된 사람만 열 수 있어요.<br>
+          · 행사 스크린에는 이 주소를 띄우세요: <code id="eventUrl"></code>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  
+<script>
+/* 정적 호스팅용 연결부: google.script.run 대신 Apps Script 웹 앱을 fetch로 부릅니다. */
+(function () {
+  var API_URL = "https://script.google.com/macros/s/AKfycby5PiTL3wQAqT4RO0XShhnU_EQ65yI2MEh5h4DWRWOu8a6dnnP-mBncIApLY21PWEWdgg/exec";
+  var params = new URLSearchParams(location.search);
+
+  function withTimeout(promise, ms) {
+    return new Promise(function (resolve, reject) {
+      var timer = setTimeout(function () { reject(new Error("timeout")); }, ms);
+      promise.then(function (v) { clearTimeout(timer); resolve(v); }, function (e) { clearTimeout(timer); reject(e); });
+    });
+  }
+  function getJson(query) {
+    var url = API_URL + (API_URL.indexOf("?") < 0 ? "?" : "&") + query + "&t=" + Date.now();
+    return withTimeout(fetch(url, { method: "GET", credentials: "omit", redirect: "follow", cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); }), 25000);
+  }
+  function postJson(body) {
+    return withTimeout(fetch(API_URL, {
+      method: "POST", credentials: "omit", redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },   // 사전 요청(preflight)이 없는 형식
+      body: JSON.stringify(body)
+    }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); }), 25000);
+  }
+  function noteSheet(res) {
+    var link = document.getElementById("sheetLink");
+    if (link && res && /^https:\/\/docs\.google\.com\//.test(res.sheetUrl || "")) link.href = res.sheetUrl;
+  }
+  var server = {
+    getPublicWishes: function () {
+      return getJson("api=list").then(function (res) {
+        if (!res || !res.ok) throw new Error("list failed");
+        noteSheet(res);
+        return res.wishes;
+      });
+    },
+    submitWish: function (input) {
+      var body = { api: "submit", wish: input.wish || "", hope: input.hope || "" };
+      // POST가 막힌 환경이면 같은 내용을 GET으로 한 번 더 시도합니다(서버가 중복 저장을 막습니다).
+      return postJson(body).catch(function () {
+        return getJson("api=submit&wish=" + encodeURIComponent(body.wish) + "&hope=" + encodeURIComponent(body.hope));
+      });
+    }
+  };
+  function runner(ok, fail) {
+    var api = {
+      withSuccessHandler: function (f) { return runner(f, fail); },
+      withFailureHandler: function (f) { return runner(ok, f); }
+    };
+    Object.keys(server).forEach(function (name) {
+      api[name] = function (arg) {
+        server[name](arg).then(function (res) { if (ok) ok(res); }, function (err) { if (fail) fail(err); });
+      };
+    });
+    return api;
+  }
+  var changeHandler = null;
+  function currentParams() { var o = {}; new URLSearchParams(location.search).forEach(function (v, k) { o[k] = v; }); return o; }
+  window.addEventListener("popstate", function (e) { if (changeHandler) changeHandler({ state: e.state, location: { parameter: currentParams() } }); });
+  window.google = { script: {
+    run: runner(),
+    history: {
+      push: function (state, p) {
+        var q = new URLSearchParams(location.search);
+        if (p && p.page && p.page !== "entry") q.set("page", p.page); else q.delete("page");
+        var s = q.toString();
+        try { history.pushState(state, "", location.pathname + (s ? "?" + s : "")); } catch (e) {}
+      },
+      setChangeHandler: function (f) { changeHandler = f; }
+    }
+  } };
+  window.SOMANAMU_BOOT = {
+    page: params.get("page") || "entry",
+    demo: Math.max(0, Math.min(600, parseInt(params.get("demo"), 10) || 0)),
+    sheetUrl: "",
+    appUrl: location.origin + location.pathname,
+    maxLength: 40,
+    wishes: null   // 첫 목록은 페이지가 열린 뒤 불러옵니다
+  };
+})();
+</script>
+
+  <script>
+  (function () {
+    "use strict";
+    var BOOT = window.SOMANAMU_BOOT || {};
+    var COLORS = { "소망": "#edbb70", "희망": "#df8e98" };
+    var POLL_MS = 6000;
+    var MAX_LEN = BOOT.maxLength || 40;
+    var $ = function (id) { return document.getElementById(id); };
+
+    var state = {
+      screen: null,
+      wishes: Array.isArray(BOOT.wishes) ? BOOT.wishes : [],
+      knownIds: null,
+      fresh: new Map(),       // id -> 표시 순서(낙하 지연용)
+      nodes: new Map(),       // id -> 꽃 DOM
+      shape: null,
+      shapeKey: "",
+      pollTimer: null,
+      submitting: false,
+    };
+    // 서버가 첫 목록을 함께 준 경우에만 '이미 본 꽃'을 압니다. 아니면 첫 조회 때 채웁니다.
+    state.knownIds = Array.isArray(BOOT.wishes) ? new Set(state.wishes.map(function (w) { return w.id; })) : null;
+
+    /* ---------- 서버 호출 ---------- */
+    function api(name, arg) {
+      return new Promise(function (resolve, reject) {
+        var runner = window.google && google.script && google.script.run;
+        if (!runner) { reject(new Error("no server")); return; }
+        runner.withSuccessHandler(resolve).withFailureHandler(reject)[name](arg);
+      });
+    }
+
+    /* ---------- 화면 전환 ---------- */
+    var hasHistory = !!(window.google && google.script && google.script.history);
+    function go(name, opts) {
+      opts = opts || {};
+      if (!$("screen-" + name)) name = "entry";
+      if (state.screen === name) return;
+      state.screen = name;
+      ["entry", "write", "tree", "admin"].forEach(function (key) { $("screen-" + key).hidden = key !== name; });
+      if (hasHistory && opts.push !== false) google.script.history.push({ page: name }, { page: name });
+      window.scrollTo(0, 0);
+      if (name === "tree") { startPolling(); requestAnimationFrame(function () { renderTree(); }); }
+      else stopPolling();
+      if (name === "write") setTimeout(function () { $("wishInput").focus({ preventScroll: true }); }, 60);
+      if (name === "admin") { $("adminTally").textContent = String(state.wishes.length); refresh(); }
+    }
+    if (hasHistory) google.script.history.setChangeHandler(function (e) {
+      var page = (e.state && e.state.page) || (e.location && e.location.parameter && e.location.parameter.page) || "entry";
+      go(page, { push: false });
+    });
+    document.addEventListener("click", function (e) {
+      var target = e.target.closest("[data-go]");
+      if (target) { e.preventDefault(); go(target.getAttribute("data-go")); }
+    });
+
+    /* ---------- 남기기 ---------- */
+    function bindCounter(input, counter) {
+      input.setAttribute("maxlength", String(MAX_LEN));
+      var update = function () {
+        var n = input.value.length;
+        counter.textContent = n ? n + " / " + MAX_LEN : "";
+        counter.classList.toggle("full", n >= MAX_LEN);
+      };
+      input.addEventListener("input", update); update();
+      input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("writeForm").requestSubmit(); } });
+    }
+    bindCounter($("wishInput"), $("wishCount"));
+    bindCounter($("hopeInput"), $("hopeCount"));
+
+    $("writeForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (state.submitting) return;
+      var wish = $("wishInput").value.replace(/\s+/g, " ").trim();
+      var hope = $("hopeInput").value.replace(/\s+/g, " ").trim();
+      if (!wish && !hope) { $("formError").textContent = "소망이나 희망 중 한 칸은 적어주세요."; $("wishInput").focus(); return; }
+      $("formError").textContent = "";
+      state.submitting = true;
+      var button = $("submitBtn");
+      button.disabled = true; button.textContent = "꽃 피우는 중…";
+      api("submitWish", { wish: wish, hope: hope }).then(function (res) {
+        if (!res || !res.ok) { $("formError").textContent = (res && res.message) || "저장하지 못했어요. 다시 눌러주세요."; return; }
+        $("wishInput").value = ""; $("hopeInput").value = "";
+        $("wishInput").dispatchEvent(new Event("input")); $("hopeInput").dispatchEvent(new Event("input"));
+        applyWishes(res.wishes, res.newIds || []);
+        go("tree");
+        toast("꽃이 피었어요 ✿");
+      }).catch(function () {
+        $("formError").textContent = "연결이 잠시 불안정해요. 한 번만 다시 눌러주세요.";
+      }).then(function () {
+        state.submitting = false; button.disabled = false; button.textContent = "꽃 피우기 ✿";
+      });
+    });
+
+    /* ---------- 데이터 갱신 ---------- */
+    function applyWishes(list, mine) {
+      if (!Array.isArray(list)) return;
+      var incoming = list.filter(function (w) { return w && w.id && String(w.text || "").trim(); });
+      var newcomers = state.knownIds === null ? [] : incoming.filter(function (w) { return !state.knownIds.has(w.id); }).map(function (w) { return w.id; });
+      (mine || []).forEach(function (id) { if (newcomers.indexOf(id) < 0) newcomers.push(id); });
+      newcomers.slice(-6).forEach(function (id, i) { state.fresh.set(id, i); });
+      state.knownIds = new Set(incoming.map(function (w) { return w.id; }));
+      state.wishes = incoming;
+      if (newcomers.length) setTimeout(function () { newcomers.forEach(function (id) { state.fresh.delete(id); }); }, 9000);
+      $("adminTally").textContent = String(incoming.length);
+      if (state.screen === "tree") renderFlowers();
+    }
+    function refresh() {
+      return api("getPublicWishes").then(function (list) { setLive(true); applyWishes(list); }).catch(function () { setLive(false); });
+    }
+    function setLive(ok) {
+      var live = $("live");
+      live.classList.toggle("off", !ok);
+      live.textContent = ok ? "실시간" : "연결 확인 중";
+    }
+    function startPolling() {
+      stopPolling();
+      refresh();
+      state.pollTimer = setInterval(function () { if (!document.hidden) refresh(); }, POLL_MS);
+    }
+    function stopPolling() { if (state.pollTimer) clearInterval(state.pollTimer); state.pollTimer = null; }
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && state.screen === "tree") refresh(); });
+
+    /* ---------- 결정적 난수 ---------- */
+    function rnd(a, b) {
+      var h = Math.imul(a + 1, 0x9E3779B1) ^ Math.imul(b + 7, 0x85EBCA77);
+      h ^= h >>> 15; h = Math.imul(h, 0x2C1B3C6D); h ^= h >>> 12; h = Math.imul(h, 0x297A2D39); h ^= h >>> 15;
+      return (h >>> 0) / 4294967296;
+    }
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+    /* ---------- 나무 모양: 그림과 꽃 배치가 같은 타원 목록을 씁니다 ---------- */
+    // [가운데 x, 가운데 y, 가로 반지름, 세로 반지름] — 화면 너비·높이에 대한 비율
+    var CANOPY_WIDE = [
+      [.36,.14,.11,.11],[.5,.12,.12,.11],[.64,.14,.11,.11],
+      [.15,.26,.1,.13],[.27,.23,.1,.14],[.41,.25,.1,.15],[.56,.23,.1,.15],[.7,.24,.1,.14],[.84,.27,.1,.13],
+      [.08,.42,.072,.14],[.2,.4,.1,.16],[.34,.41,.1,.17],[.5,.4,.11,.17],[.66,.41,.1,.17],[.8,.4,.1,.16],[.92,.42,.072,.14],
+      [.18,.56,.1,.1],[.32,.58,.1,.1],[.46,.59,.1,.1],[.6,.58,.1,.1],[.74,.57,.1,.1],[.86,.55,.08,.09]
+    ];
+    var CANOPY_TALL = [
+      [.5,.1,.2,.065],
+      [.3,.16,.2,.07],[.7,.16,.2,.07],
+      [.16,.26,.14,.08],[.4,.25,.2,.08],[.62,.25,.2,.08],[.84,.26,.14,.08],
+      [.14,.37,.12,.08],[.36,.36,.2,.09],[.64,.36,.2,.09],[.86,.37,.12,.08],
+      [.22,.47,.18,.07],[.5,.47,.2,.08],[.78,.47,.18,.07],
+      [.36,.55,.18,.06],[.64,.55,.18,.06]
+    ];
+    function buildShape(W, H) {
+      var wide = W / H >= 1.15;
+      var src = wide ? CANOPY_WIDE : CANOPY_TALL;
+      // 넓은 화면에서는 잎을 아래로 조금 더 키워 꽃 자리를 넓힙니다.
+      var ys = wide ? 1.08 : 1.16;
+      var ellipses = src.map(function (e) { return [e[0] * W, (e[1] * ys + (wide ? .005 : 0)) * H, e[2] * W, e[3] * ys * H]; });
+      var inside = function (x, y) {
+        for (var i = 0; i < ellipses.length; i++) {
+          var e = ellipses[i], dx = (x - e[0]) / e[2], dy = (y - e[1]) / e[3];
+          if (dx * dx + dy * dy <= 1) return true;
+        }
+        return false;
+      };
+      var top = Infinity, bottom = 0, left = Infinity, right = 0;
+      ellipses.forEach(function (e) { top = Math.min(top, e[1] - e[3]); bottom = Math.max(bottom, e[1] + e[3]); left = Math.min(left, e[0] - e[2]); right = Math.max(right, e[0] + e[2]); });
+      var hits = 0, GX = 90, GY = 60;
+      for (var gx = 0; gx < GX; gx++) for (var gy = 0; gy < GY; gy++) {
+        if (inside(left + (gx + .5) / GX * (right - left), top + (gy + .5) / GY * (bottom - top))) hits++;
+      }
+      var area = hits / (GX * GY) * (right - left) * (bottom - top);
+      return { W: W, H: H, wide: wide, ellipses: ellipses, inside: inside, box: { x: left, y: top, w: right - left, h: bottom - top }, area: area, canopyBottom: bottom };
+    }
+
+    function svgEl(tag, attrs, parent) {
+      var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (var k in attrs) el.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(el);
+      return el;
+    }
+    function drawTree(shape) {
+      var W = shape.W, H = shape.H, svg = $("treeArt");
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      svg.replaceChildren();
+      var unit = Math.min(W, H) / 700;  // 화면 크기에 맞춰 선 굵기와 질감을 조절
+      var defs = svgEl("defs", {}, svg);
+      defs.innerHTML =
+        '<filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">' +
+          '<feTurbulence type="fractalNoise" baseFrequency="' + (0.011 / unit).toFixed(4) + '" numOctaves="2" seed="2" result="w"/>' +
+          '<feDisplacementMap in="SourceGraphic" in2="w" scale="' + (9 * unit).toFixed(1) + '" xChannelSelector="R" yChannelSelector="G" result="s"/>' +
+          '<feTurbulence type="fractalNoise" baseFrequency="0.09 0.55" numOctaves="2" seed="5" result="g"/>' +
+          '<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.1 0 0 0 2.4" result="ga"/>' +
+          '<feComposite in="s" in2="ga" operator="in"/></filter>' +
+        '<filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">' +
+          '<feTurbulence type="fractalNoise" baseFrequency="' + (0.02 / unit).toFixed(4) + '" numOctaves="2" seed="8" result="w"/>' +
+          '<feDisplacementMap in="SourceGraphic" in2="w" scale="' + (4.5 * unit).toFixed(1) + '" xChannelSelector="R" yChannelSelector="G" result="s"/>' +
+          '<feTurbulence type="fractalNoise" baseFrequency="0.5 0.9" numOctaves="1" seed="11" result="g"/>' +
+          '<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.3 0 0 0 1.9" result="ga"/>' +
+          '<feComposite in="s" in2="ga" operator="in"/></filter>' +
+        '<filter id="sky" x="0" y="0" width="100%" height="100%">' +
+          '<feTurbulence type="fractalNoise" baseFrequency="0.003 0.05" numOctaves="3" seed="3" result="t"/>' +
+          '<feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.4 0 0 0 -0.85" result="ta"/>' +
+          '<feComposite in="SourceGraphic" in2="ta" operator="in"/></filter>' +
+        '<linearGradient id="skyWash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c3d3"/><stop offset=".6" stop-color="#c9d9df" stop-opacity=".55"/><stop offset="1" stop-color="#e9e2cf" stop-opacity="0"/></linearGradient>' +
+        '<linearGradient id="bark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8c6246"/><stop offset=".45" stop-color="#b98a62"/><stop offset="1" stop-color="#9a6e4f"/></linearGradient>';
+      var clip = svgEl("clipPath", { id: "canopyClip" }, defs);
+      shape.ellipses.forEach(function (e) { svgEl("ellipse", { cx: e[0], cy: e[1], rx: e[2], ry: e[3] }, clip); });
+
+      // 하늘
+      svgEl("rect", { x: 0, y: 0, width: W, height: H * .8, fill: "url(#skyWash)", filter: "url(#sky)", opacity: .7 }, svg);
+
+      // 짧고 완만한 언덕 (나무 아래 가운데만)
+      var hx0 = W * (shape.wide ? .3 : .12), hx1 = W * (shape.wide ? .7 : .88);
+      var hill = "M" + hx0 + " " + (H + 2) + " C" + (W * .4) + " " + (H * .925) + " " + (W * .6) + " " + (H * .925) + " " + hx1 + " " + (H + 2) + " Z";
+      svgEl("path", { d: hill, fill: "#c9d8a6", filter: "url(#crayon)", opacity: .75 }, svg);
+      svgEl("path", { d: hill.replace(/ Z$/, ""), fill: "none", stroke: "#6f7f56", "stroke-width": 2.2 * unit, "stroke-linecap": "round", filter: "url(#pencil)", opacity: .6 }, svg);
+
+      // 줄기와 가지
+      var cx = W * .5, tw = clamp((shape.wide ? W * .026 : W * .07), 14, 64);
+      var trunkTop = shape.canopyBottom - (shape.canopyBottom - H * .1) * .45;
+      var trunk = "M" + (cx + tw * .1) + " " + (H * .955) + " C" + (cx - tw * .3) + " " + (H * .8) + " " + (cx + tw * .4) + " " + (H * .7) + " " + cx + " " + trunkTop;
+      var bl = shape.wide ? .26 : .2, br = shape.wide ? .74 : .8;
+      var branches = [
+        "M" + cx + " " + (shape.canopyBottom - H * .02) + " C" + (W * .42) + " " + (shape.canopyBottom - H * .06) + " " + (W * .36) + " " + (shape.canopyBottom - H * .14) + " " + (W * bl) + " " + (shape.canopyBottom - H * .2),
+        "M" + cx + " " + (shape.canopyBottom - H * .05) + " C" + (W * .58) + " " + (shape.canopyBottom - H * .1) + " " + (W * .64) + " " + (shape.canopyBottom - H * .17) + " " + (W * br) + " " + (shape.canopyBottom - H * .23)
+      ];
+      var trunkG = svgEl("g", { fill: "none", "stroke-linecap": "round" }, svg);
+      var ink = svgEl("g", { stroke: "#4f3f33", opacity: .75, filter: "url(#pencil)" }, trunkG);
+      var fill = svgEl("g", { stroke: "url(#bark)", filter: "url(#crayon)" }, trunkG);
+      svgEl("path", { d: trunk, "stroke-width": tw + 5 * unit }, ink);
+      svgEl("path", { d: trunk, "stroke-width": tw }, fill);
+      branches.forEach(function (d) {
+        svgEl("path", { d: d, "stroke-width": tw * .55 + 4 * unit }, ink);
+        svgEl("path", { d: d, "stroke-width": tw * .55 }, fill);
+      });
+      var marks = "";
+      for (var i = 0; i < 7; i++) {
+        var y = H * .93 - i * (H * .93 - shape.canopyBottom) / 7;
+        marks += "M" + (cx - tw * .25 + rnd(i, 1) * tw * .5) + " " + y + " q" + ((rnd(i, 2) - .5) * tw * .3) + " " + (-tw * .4) + " " + ((rnd(i, 3) - .5) * tw * .2) + " " + (-tw * .9);
+      }
+      svgEl("path", { d: marks, stroke: "#5e4636", "stroke-width": 1.6 * unit, opacity: .55, filter: "url(#pencil)" }, trunkG);
+
+      // 잎
+      var canopy = svgEl("g", {}, svg);
+      var shadow = svgEl("g", { fill: "#93b273", transform: "translate(0 " + (8 * unit) + ")", filter: "url(#crayon)", opacity: .85 }, canopy);
+      var body = svgEl("g", { fill: "#bcd394", filter: "url(#crayon)" }, canopy);
+      shape.ellipses.forEach(function (e) {
+        svgEl("ellipse", { cx: e[0], cy: e[1], rx: e[2], ry: e[3] }, shadow);
+        svgEl("ellipse", { cx: e[0], cy: e[1], rx: e[2], ry: e[3] }, body);
+      });
+      var light = svgEl("g", { fill: "#dbe8b4", filter: "url(#crayon)", opacity: .85 }, canopy);
+      shape.ellipses.slice(0, Math.ceil(shape.ellipses.length * .45)).forEach(function (e) {
+        svgEl("ellipse", { cx: e[0] - e[2] * .16, cy: e[1] - e[3] * .32, rx: e[2] * .5, ry: e[3] * .36 }, light);
+      });
+      var scribble = "";
+      shape.ellipses.forEach(function (e, k) {
+        for (var j = 0; j < 4; j++) {
+          var x = e[0] + (rnd(k, j * 3) - .5) * 1.1 * e[2], y = e[1] + (rnd(k, j * 3 + 1) - .5) * .9 * e[3], w = e[2] * (.22 + rnd(k, j * 3 + 2) * .14);
+          scribble += "M" + x.toFixed(1) + " " + y.toFixed(1) + " q" + (w / 2).toFixed(1) + " " + (-w * .28).toFixed(1) + " " + w.toFixed(1) + " 0";
+        }
+      });
+      svgEl("path", { d: scribble, "clip-path": "url(#canopyClip)", fill: "none", stroke: "#7f9e5f", "stroke-width": 2.2 * unit, "stroke-linecap": "round", opacity: .45, filter: "url(#pencil)" }, canopy);
+      var outline = svgEl("g", { fill: "none", stroke: "#5f7b47", "stroke-width": 1.8 * unit, opacity: .28, filter: "url(#pencil)" }, canopy);
+      shape.ellipses.forEach(function (e) { svgEl("ellipse", { cx: e[0], cy: e[1], rx: e[2], ry: e[3] }, outline); });
+    }
+
+    /* ---------- 꽃 배치 ---------- */
+    function demoWishes(n) {
+      var lines = ["따뜻한 말 한마디를 건네는 간호사","환자 곁을 든든하게 지키기","매일 조금씩 배우며 성장하기","동료에게 힘이 되는 사람","처음의 다짐을 오래 간직하기","실수에서 배우고 다시 용기 내기","나만의 속도로 단단해지기","작은 변화도 놓치지 않기","함께 일하고 싶은 동료 되기","나 자신도 다정하게 돌보기","힘든 날 서로에게 기대기","웃음과 여유를 잃지 않기","건강한 마음으로 오래 일하기","모르는 건 용기 내어 질문하기","환자 한 분 한 분을 소중히","간호의 보람을 오래 기억하기"];
+      var out = [];
+      for (var i = 0; i < n; i++) out.push({ id: "demo-" + i, text: lines[i % lines.length], category: i % 2 ? "희망" : "소망" });
+      return out;
+    }
+    function allWishes() { return BOOT.demo ? demoWishes(BOOT.demo).concat(state.wishes) : state.wishes; }
+
+    function renderTree() {
+      var stage = $("stage");
+      var W = Math.round(stage.clientWidth), H = Math.round(stage.clientHeight);
+      if (!W || !H) return;
+      var key = W + "x" + H;
+      if (key !== state.shapeKey) { state.shapeKey = key; state.shape = buildShape(W, H); drawTree(state.shape); }
+      renderFlowers();
+    }
+
+    function renderFlowers() {
+      var shape = state.shape;
+      var list = allWishes();
+      $("tally").textContent = String(list.length);
+      if (!shape) return;
+      var n = Math.max(list.length, 1);
+      // 크기를 단계로 끊어 두면, 꽃이 하나 늘어도 기존 꽃 자리가 그대로 유지됩니다.
+      var raw = Math.sqrt(shape.area / n) * 1.02;
+      var stepped = Math.pow(2, Math.floor(Math.log2(Math.max(raw, 1)) * 8) / 8);
+      var base = clamp(stepped, 14, Math.min(124, shape.W * (shape.wide ? .1 : .17)));
+      var placed = [];
+      var box = shape.box, inside = shape.inside;
+      function fits(x, y, r) {
+        if (!inside(x, y)) return false;
+        for (var k = 0; k < 8; k++) {
+          var a = k * Math.PI / 4;
+          if (!inside(x + Math.cos(a) * r, y + Math.sin(a) * r)) return false;
+        }
+        return true;
+      }
+      list.forEach(function (w, i) {
+        var size = base * (.88 + rnd(i, 99) * .24), r = size * .46;
+        var best = null, bestScore = -1;
+        for (var t = 0; t < 90; t++) {
+          var x = box.x + rnd(i, t * 2 + 1) * box.w, y = box.y + rnd(i, t * 2 + 2) * box.h;
+          if (!fits(x, y, r)) continue;
+          var score = Infinity;
+          for (var j = 0; j < placed.length; j++) {
+            var p = placed[j], d = Math.hypot(p.x - x, p.y - y) / ((p.r + r) * .94);
+            if (d < score) score = d;
+          }
+          if (score > bestScore) { best = { x: x, y: y }; bestScore = score; }
+          if (score >= 1) break;
+        }
+        if (!best) { var e = shape.ellipses[i % shape.ellipses.length]; best = { x: e[0], y: e[1] }; }
+        placed.push({ x: best.x, y: best.y, r: r, size: size, wish: w });
+      });
+
+      var root = $("flowers");
+      var seen = new Set();
+      placed.forEach(function (p, i) {
+        var w = p.wish; seen.add(w.id);
+        var el = state.nodes.get(w.id);
+        if (!el) {
+          el = document.createElement("div");
+          el.className = "flower";
+          el.innerHTML = '<i class="petals"></i><i class="lines"></i><span class="label"></span>';
+          state.nodes.set(w.id, el);
+          root.appendChild(el);
+        }
+        var label = el.lastChild;
+        if (label.textContent !== w.text) label.textContent = w.text;
+        el.setAttribute("aria-label", (w.category === "희망" ? "희망" : "소망") + ": " + w.text);
+        // 글자는 꽃 가운데(꽃잎 안쪽)에만 들어가도록 상자 크기에 맞춰 줄입니다.
+        var lw = p.size * .72, lh = p.size * .64;
+        var fs = clamp(Math.min(p.size * .2, Math.sqrt(lw * lh / (Math.max(w.text.length, 1) * 1.12)) * .94), 3, 26);
+        var s = el.style;
+        s.left = (p.x - p.size / 2).toFixed(1) + "px";
+        s.top = (p.y - p.size / 2).toFixed(1) + "px";
+        s.setProperty("--s", p.size.toFixed(1) + "px");
+        s.setProperty("--lw", lw.toFixed(1) + "px");
+        s.setProperty("--lh", lh.toFixed(1) + "px");
+        s.setProperty("--fs", fs.toFixed(1) + "px");
+        s.setProperty("--petal", COLORS[w.category] || COLORS["소망"]);
+        s.setProperty("--turn", Math.round((rnd(i, 7) - .5) * 70) + "deg");
+        s.setProperty("--tilt", ((rnd(i, 8) - .5) * 5).toFixed(1) + "deg");
+        var order = state.fresh.get(w.id);
+        if (order !== undefined && !el.classList.contains("fresh")) {
+          s.setProperty("--fall", (-(p.y + p.size)).toFixed(0) + "px");
+          s.setProperty("--delay", (order * 160) + "ms");
+          el.classList.add("fresh");
+          root.appendChild(el); // 맨 위에 보이게
+        } else if (order === undefined && el.classList.contains("fresh")) {
+          el.classList.remove("fresh");
+        }
+      });
+      state.nodes.forEach(function (el, id) { if (!seen.has(id)) { el.remove(); state.nodes.delete(id); } });
+      shrinkOverflowingLabels();
+    }
+
+    // 한글 줄바꿈 때문에 예상보다 줄이 늘어난 문구는 실제로 재어 보고 글자를 줄입니다.
+    function shrinkOverflowingLabels() {
+      for (var pass = 0; pass < 6; pass++) {
+        var over = [];
+        state.nodes.forEach(function (el) {
+          var label = el.lastChild;
+          if (label.scrollHeight > label.clientHeight + 1 || label.scrollWidth > label.clientWidth + 1) over.push(el);
+        });
+        if (!over.length) return;
+        over.forEach(function (el) {
+          var fs = parseFloat(el.style.getPropertyValue("--fs")) || 6;
+          if (fs > 3) el.style.setProperty("--fs", Math.max(3, fs * .88).toFixed(1) + "px");
+        });
+      }
+    }
+
+    var resizeTimer;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { if (state.screen === "tree") renderTree(); }, 120);
+    });
+
+    /* ---------- 전체보기 ---------- */
+    var treeScreen = $("screen-tree");
+    $("fullBtn").addEventListener("click", function () {
+      var done = function () { setTimeout(renderTree, 60); };
+      if (treeScreen.requestFullscreen) {
+        treeScreen.requestFullscreen().then(done).catch(function () { treeScreen.classList.add("is-full"); done(); });
+      } else { treeScreen.classList.add("is-full"); done(); }
+    });
+    $("exitFullBtn").addEventListener("click", function () {
+      if (document.fullscreenElement) document.exitFullscreen();
+      treeScreen.classList.remove("is-full");
+      setTimeout(renderTree, 60);
+    });
+    document.addEventListener("fullscreenchange", function () { setTimeout(renderTree, 60); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && treeScreen.classList.contains("is-full")) $("exitFullBtn").click(); });
+
+    /* ---------- 기타 ---------- */
+    var toastTimer;
+    function toast(message) {
+      var el = $("toast");
+      el.textContent = message; el.classList.add("show");
+      clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2600);
+    }
+    if (BOOT.sheetUrl) $("sheetLink").href = BOOT.sheetUrl;
+    $("eventUrl").textContent = (BOOT.appUrl || "웹 앱 주소") + "?page=tree";
+    $("adminTally").textContent = String(state.wishes.length);
+    if (state.knownIds === null) { $("live").classList.add("off"); $("live").textContent = "꽃 불러오는 중…"; }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (state.screen === "tree") renderFlowers(); });
+
+    go(BOOT.page || "entry", { push: false });
+  })();
+  </script>
+</body>
+</html>
