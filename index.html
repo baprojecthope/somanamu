@@ -506,7 +506,7 @@
       nodes: new Map(),       // id -> 꽃 DOM
       shape: null,
       shapeKey: "",
-      pollTimer: null, lastFetch: 0,
+      pollTimer: null, lastFetch: 0, pollGen: 0,
       submitting: false,
       spotlight: null,
     };
@@ -804,9 +804,10 @@
     function startPolling() {
       stopPolling();
       if (Date.now() - state.lastFetch > 5000) refresh();
-      (function tick() { state.pollTimer = setTimeout(function () { if (!document.hidden) refresh(); tick(); }, BIG_SCREEN ? POLL_MS : POLL_MS * (0.7 + Math.random() * 0.6)); })();
+      var gen = ++state.pollGen;   /* 행사 스크린: 답을 받은 1초 뒤 다시 확인(선정 문구가 빨리 뜨게). 휴대폰: 30초 안팎 */
+      (function tick() { state.pollTimer = setTimeout(function () { (document.hidden ? Promise.resolve() : refresh()).then(function () { if (gen === state.pollGen) tick(); }); }, BIG_SCREEN ? 1000 : POLL_MS * (0.7 + Math.random() * 0.6)); })();
     }
-    function stopPolling() { if (state.pollTimer) clearTimeout(state.pollTimer); state.pollTimer = null; }
+    function stopPolling() { state.pollGen++; if (state.pollTimer) clearTimeout(state.pollTimer); state.pollTimer = null; }
     document.addEventListener("visibilitychange", function () { if (!document.hidden && state.screen === "tree" && Date.now() - state.lastFetch > 5000) refresh(); });
 
     /* ---------- 결정적 난수 ---------- */
