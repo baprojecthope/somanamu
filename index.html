@@ -494,7 +494,7 @@
     "use strict";
     var BOOT = window.SOMANAMU_BOOT || {};
     var COLORS = { "소망": "#edbb70", "희망": "#df8e98" };
-    var POLL_MS = 6000;
+    var BIG_SCREEN = BOOT.page === "tree" || Math.min(screen.width, screen.height) >= 700;   /* 행사 스크린(나무 링크로 열었거나 큰 화면)은 6초, 휴대폰은 30초 안팎(사람마다 다르게) */ var POLL_MS = BIG_SCREEN ? 6000 : 30000;
     var MAX_LEN = BOOT.maxLength || 20;
     var $ = function (id) { return document.getElementById(id); };
 
@@ -506,7 +506,7 @@
       nodes: new Map(),       // id -> 꽃 DOM
       shape: null,
       shapeKey: "",
-      pollTimer: null,
+      pollTimer: null, lastFetch: 0,
       submitting: false,
       spotlight: null,
     };
@@ -730,7 +730,7 @@
         if (!res || !res.ok) { $("formError").textContent = (res && res.message) || "저장하지 못했어요. 다시 눌러주세요."; return; }
         $("wishInput").value = ""; $("hopeInput").value = ""; $("nameInput").value = ""; $("consentInput").checked = false;
         $("wishInput").dispatchEvent(new Event("input")); $("hopeInput").dispatchEvent(new Event("input"));
-        applyWishes(res.wishes, res.newIds || []);
+        state.lastFetch = Date.now(); applyWishes(res.wishes, res.newIds || []);
         go("tree");
         toast("꽃이 피었어요 ✿");
       }).catch(function () {
@@ -756,7 +756,7 @@
     function refresh() {
       return api("getBoard").then(function (board) {
         if (!board || !Array.isArray(board.wishes)) throw new Error("bad board");
-        setLive(true); applyWishes(board.wishes); showSpotlight(board.spotlight);
+        state.lastFetch = Date.now(); setLive(true); applyWishes(board.wishes); showSpotlight(board.spotlight);
       }).catch(function () { setLive(false); });
     }
 
@@ -791,11 +791,11 @@
     }
     function startPolling() {
       stopPolling();
-      refresh();
-      state.pollTimer = setInterval(function () { if (!document.hidden) refresh(); }, POLL_MS);
+      if (Date.now() - state.lastFetch > 5000) refresh();
+      (function tick() { state.pollTimer = setTimeout(function () { if (!document.hidden) refresh(); tick(); }, BIG_SCREEN ? POLL_MS : POLL_MS * (0.7 + Math.random() * 0.6)); })();
     }
-    function stopPolling() { if (state.pollTimer) clearInterval(state.pollTimer); state.pollTimer = null; }
-    document.addEventListener("visibilitychange", function () { if (!document.hidden && state.screen === "tree") refresh(); });
+    function stopPolling() { if (state.pollTimer) clearTimeout(state.pollTimer); state.pollTimer = null; }
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && state.screen === "tree" && Date.now() - state.lastFetch > 5000) refresh(); });
 
     /* ---------- 결정적 난수 ---------- */
     function rnd(a, b) {
