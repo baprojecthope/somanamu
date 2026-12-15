@@ -506,7 +506,7 @@
       nodes: new Map(),       // id -> 꽃 DOM
       shape: null,
       shapeKey: "",
-      pollTimer: null, lastFetch: 0, pollGen: 0,
+      pollTimer: null, lastFetch: 0, pollGen: 0, reqSeq: 0, appliedSeq: 0, inFlight: 0,
       submitting: false,
       spotlight: null,
     };
@@ -669,7 +669,7 @@
       var item = admin.list.filter(function (w) { return w.id === id; })[0]; if (!item) return;
       openConfirm("화면에 띄우시겠습니까?", item.text, function () {
         admin.busy = true;
-        adminCall("setSpotlight", { id: id }).then(function (res) { admin.busy = false; if (res && res.ok) toast("화면에 띄웠어요"); });
+        admin.spotlight = { id: id, text: item.text, category: item.category }; renderPick(); toast("화면에 띄우는 중…");   /* 누르자마자 태블릿에 먼저 표시 */ adminCall("setSpotlight", { id: id }).then(function (res) { admin.busy = false; if (res && res.ok) toast("화면에 띄웠어요"); else adminCall("adminList"); });
       });
     });
     $("confirmNo").addEventListener("click", closeConfirm);
@@ -687,7 +687,7 @@
     });
     $("pickClear").addEventListener("click", function () {
       admin.busy = true;
-      adminCall("setSpotlight", { id: "" }).then(function (res) { admin.busy = false; if (res && res.ok) toast("화면에서 내렸어요"); });
+      admin.spotlight = null; renderPick(); adminCall("setSpotlight", { id: "" }).then(function (res) { admin.busy = false; if (res && res.ok) toast("화면에서 내렸어요"); else adminCall("adminList"); });
     });
 
     if (hasHistory) google.script.history.setChangeHandler(function (e) {
@@ -753,11 +753,11 @@
       $("adminTally").textContent = String(incoming.length);
       if (state.screen === "tree") renderFlowers();
     }
-    function refresh() {
+    function refresh() { var seq = ++state.reqSeq; state.inFlight++;   /* 늦게 온 옛 응답이 최신 화면을 덮어쓰지 않게 */
       return api("getBoard").then(function (board) {
         if (!board || !Array.isArray(board.wishes)) throw new Error("bad board");
-        state.lastFetch = Date.now(); setLive(true); applyWishes(board.wishes); showSpotlight(board.spotlight);
-      }).catch(function () { setLive(false); });
+        if (seq < state.appliedSeq) return; state.appliedSeq = seq; state.lastFetch = Date.now(); setLive(true); applyWishes(board.wishes); showSpotlight(board.spotlight);
+      }).catch(function () { if (seq >= state.appliedSeq) setLive(false); }).then(function () { state.inFlight--; });
     }
 
     /* ---------- 선정된 문구를 나무 화면에 크게 ---------- */
@@ -804,8 +804,8 @@
     function startPolling() {
       stopPolling();
       if (Date.now() - state.lastFetch > 5000) refresh();
-      var gen = ++state.pollGen;   /* 행사 스크린: 답을 받은 1초 뒤 다시 확인(선정 문구가 빨리 뜨게). 휴대폰: 30초 안팎 */
-      (function tick() { state.pollTimer = setTimeout(function () { (document.hidden ? Promise.resolve() : refresh()).then(function () { if (gen === state.pollGen) tick(); }); }, BIG_SCREEN ? 1000 : POLL_MS * (0.7 + Math.random() * 0.6)); })();
+      var gen = ++state.pollGen;   /* 행사 스크린: 1초마다 확인(동시에 최대 2건, 선정 문구가 빨리 뜨게). 휴대폰: 30초 안팎 */
+      (function tick() { state.pollTimer = setTimeout(function () { if (!document.hidden && state.inFlight < (BIG_SCREEN ? 2 : 1)) refresh(); if (gen === state.pollGen) tick(); }, BIG_SCREEN ? 1000 : POLL_MS * (0.7 + Math.random() * 0.6)); })();
     }
     function stopPolling() { state.pollGen++; if (state.pollTimer) clearTimeout(state.pollTimer); state.pollTimer = null; }
     document.addEventListener("visibilitychange", function () { if (!document.hidden && state.screen === "tree" && Date.now() - state.lastFetch > 5000) refresh(); });
