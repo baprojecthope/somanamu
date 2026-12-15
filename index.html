@@ -77,6 +77,17 @@
     .field textarea:focus{background-color:#fff8e0aa;border-radius:6px}
     .count{display:block;text-align:right;font:700 14px var(--hand);color:var(--faint)}
     .count.full{color:var(--hope-ink)}
+    .name-field input{display:block;width:100%;border:0;border-bottom:2px solid #433c3540;padding:6px 4px;background:transparent;font:700 24px var(--hand);color:var(--graphite);outline:none}
+    .name-field input::placeholder{color:#b5aa9b;font-weight:400}
+    .name-field input:focus{background-color:#fff8e0aa;border-radius:6px 6px 0 0;border-bottom-color:var(--graphite)}
+    .consent{margin:4px 0 14px;padding:12px 14px;border-radius:12px 4px 14px 6px;background:#efe6cf99;font:14px/1.7 var(--body);color:var(--graphite-2);word-break:keep-all}
+    .consent-check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font:700 18px var(--hand);color:var(--graphite)}
+    .consent-check input{width:24px;height:24px;flex:none;accent-color:#6f8f4e;margin:0}
+    .consent details{margin-top:2px}
+    .consent summary{cursor:pointer;font:700 15px var(--hand);color:var(--graphite-2);padding:4px 0}
+    .consent dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:6px 0 2px}
+    .consent dt{font-weight:700;color:var(--graphite)}
+    .consent dd{margin:0}
     .privacy{margin:4px 0 18px;padding:12px 14px;border-radius:12px 4px 14px 6px;background:#efe6cf99;font:14px/1.7 var(--body);color:var(--graphite-2);word-break:keep-all}
     .form-error{min-height:1.5em;margin:0 0 8px;text-align:center;font:700 17px var(--hand);color:var(--hope-ink)}
     .submit-row{display:flex;justify-content:center}
@@ -108,7 +119,8 @@
     .flower i{position:absolute;inset:0;transform:rotate(var(--turn,0deg))}
     .flower .petals{-webkit-mask:var(--petals) center/100% 100% no-repeat;mask:var(--petals) center/100% 100% no-repeat;background:var(--petal)}
     .flower .lines{-webkit-mask:var(--petal-lines) center/100% 100% no-repeat;mask:var(--petal-lines) center/100% 100% no-repeat;background:color-mix(in srgb,var(--petal),#3b2b22 55%);opacity:.75}
-    .flower .label{position:relative;z-index:2;width:var(--lw);max-height:var(--lh);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:1px 2px;border-radius:44% 48% 42% 50%/50% 44% 52% 46%;background:#fffaedc8;color:#2f2924;font:700 var(--fs)/1.12 var(--hand);text-align:center;word-break:keep-all;overflow-wrap:anywhere;transform:rotate(var(--tilt,0deg))}
+    .flower .label{position:relative;z-index:2;width:var(--lw);max-height:var(--lh);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:1px 2px;color:#2f2924;text-shadow:0 0 .12em #fffaed,0 0 .3em #fffaed,0 0 .5em #fffaedcc,.04em .04em 0 #fffaed,-.04em -.04em 0 #fffaed,.04em -.04em 0 #fffaed,-.04em .04em 0 #fffaed;font:700 var(--fs)/1.12 var(--hand);text-align:center;word-break:keep-all;overflow-wrap:anywhere;transform:rotate(var(--tilt,0deg))}
+    .flower::before{content:"";position:absolute;inset:24%;z-index:1;border-radius:50%;background:radial-gradient(closest-side,#fffaeda6 0 30%,#fffaed00 100%);pointer-events:none}
     .flower.fresh{z-index:8;animation:fall 1.9s cubic-bezier(.18,.72,.25,1.12) var(--delay,0ms) both}
     .flower.fresh::after{content:"";position:absolute;inset:-8%;z-index:0;-webkit-mask:var(--petals) center/100% 100% no-repeat;mask:var(--petals) center/100% 100% no-repeat;background:var(--petal);opacity:.6;animation:glow .7s ease-in-out calc(var(--delay,0ms) + 1.9s) 6 alternate both}
 
@@ -140,6 +152,9 @@
     .cand-list li{border-bottom:1.5px dashed #433c3528}
     .cand{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 4px;border:0;background:none;text-align:left;cursor:pointer;font:700 20px/1.35 var(--hand);color:var(--graphite)}
     .cand .txt{flex:1;word-break:keep-all;overflow-wrap:anywhere}
+    .cand .who{flex:none;max-width:6.5em;font:700 15px var(--hand);color:var(--graphite-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .clear-names{margin:18px 0 0;text-align:center}
+    .clear-names p{margin:0 0 6px;font:14px/1.7 var(--body);color:var(--graphite-2);word-break:keep-all}
     .cand .tag{flex:none;min-width:52px;padding:3px 10px;border-radius:999px;border:1.5px dashed #433c3555;font-size:15px;text-align:center;color:var(--faint)}
     .cand.on{background:#f4ecd0}
     .cand.on .tag{border-style:solid;border-color:var(--graphite);background:#a9c48a;color:var(--graphite)}
@@ -174,6 +189,8 @@
     .spot-cat{display:inline-flex;align-items:center;gap:.3em;font:700 .42em var(--hand);color:var(--graphite-2);margin-bottom:.5em}
     .spot-cat i{width:1.5em;height:1.5em;-webkit-mask:var(--petals) center/100% no-repeat;mask:var(--petals) center/100% no-repeat;background:var(--petal)}
     .spot-text{margin:0;font:700 1em/1.3 var(--hand);color:var(--graphite);word-break:keep-all;overflow-wrap:anywhere}
+    .spot-name{margin:.45em 0 0;font:700 .5em var(--hand);color:var(--graphite-2)}
+    .spot-name[hidden]{display:none}
     .spot.in .spot-card{animation:spot-in .9s cubic-bezier(.2,.9,.3,1.15) both}
     @keyframes spot-in{from{opacity:0;transform:scale(.72) rotate(-2deg)}to{opacity:1;transform:none}}
     @media (prefers-reduced-motion:reduce){.spot.in .spot-card{animation:none}}
@@ -256,7 +273,24 @@
           <textarea id="hopeInput" name="hope" rows="2" placeholder="예) 지치지 않고 오래 웃으며 일하기"></textarea>
           <span class="count" id="hopeCount"></span>
         </label>
-        <p class="privacy">이름이나 연락처는 적지 말아주세요. 남긴 문구는 모두가 보는 나무에 공개돼요.</p>
+        <label class="field name-field">
+          <span class="field-top"><span class="field-name">이름</span><span class="field-hint">나무에는 보이지 않아요</span></span>
+          <input id="nameInput" name="name" type="text" maxlength="10" autocomplete="name" placeholder="예) 홍길동">
+        </label>
+        <div class="consent">
+          <label class="consent-check"><input id="consentInput" type="checkbox"> 개인정보 수집·이용에 동의합니다</label>
+          <details>
+            <summary>자세히 보기</summary>
+            <dl>
+              <dt>수집 항목</dt><dd>이름</dd>
+              <dt>목적</dt><dd>소개 시간에 작성자를 확인하고, 문구가 선정되면 행사 화면에 이름을 함께 표시</dd>
+              <dt>보유 기간</dt><dd>행사 종료 후 바로 파기</dd>
+              <dt>수집 주체</dt><dd>삼성서울병원</dd>
+            </dl>
+            동의하지 않을 수 있으며, 동의하지 않으면 참여가 어려워요. 이름은 나무에 보이지 않고, 운영팀과 선정된 경우의 행사 화면에만 표시돼요.
+          </details>
+        </div>
+        <p class="privacy">연락처 같은 다른 정보는 적지 말아주세요. 소망·희망 문구는 모두가 보는 나무에 공개돼요.</p>
         <p class="form-error" id="formError" role="alert"></p>
         <div class="submit-row"><button class="btn primary" id="submitBtn" type="submit">꽃 피우기 ✿</button></div>
       </form>
@@ -277,7 +311,7 @@
         <svg id="treeArt" role="img" aria-label="연필과 크레용으로 그린 소망나무"></svg>
         <div id="flowers" aria-label="소망과 희망이 적힌 꽃"></div>
         <div class="spot" id="spot" role="status" aria-live="polite" hidden>
-          <div class="spot-card"><span class="spot-cat"><i aria-hidden="true"></i><span id="spotCat"></span></span><p class="spot-text" id="spotText"></p></div>
+          <div class="spot-card"><span class="spot-cat"><i aria-hidden="true"></i><span id="spotCat"></span></span><p class="spot-text" id="spotText"></p><p class="spot-name" id="spotName" hidden></p></div>
         </div>
       </div>
       <footer class="tree-foot">
@@ -331,6 +365,10 @@
         </div>
         <ul class="cand-list" id="candList"></ul>
         <p class="cand-empty" id="candEmpty" hidden></p>
+        <div class="clear-names">
+          <p>행사가 끝나면 이름을 지워주세요. 소망·희망 문구는 남아요.</p>
+          <button class="btn small" type="button" id="clearNamesBtn">이름 모두 지우기</button>
+        </div>
       </div>
     </section>
 
@@ -404,12 +442,14 @@
     markWish: function (input) { return postJson({ api: "markWish", pin: input.pin, id: input.id, mark: input.mark }); },
     setSpotlight: function (input) { return postJson({ api: "setSpotlight", pin: input.pin, id: input.id }); },
     submitWish: function (input) {
-      var body = { api: "submit", wish: input.wish || "", hope: input.hope || "" };
-      // POST가 막힌 환경이면 같은 내용을 GET으로 한 번 더 시도합니다(서버가 중복 저장을 막습니다).
-      return postJson(body).catch(function () {
-        return getJson("api=submit&wish=" + encodeURIComponent(body.wish) + "&hope=" + encodeURIComponent(body.hope));
-      });
-    }
+      // 이름이 주소에 남지 않도록 POST 로만 보냅니다.
+      return postJson({ api: "submit", wish: input.wish || "", hope: input.hope || "", name: input.name || "", consent: input.consent === true });
+    },
+    // 관리자 기능은 암호와 함께 POST 로만 보냅니다(주소에 암호가 남지 않게).
+    adminList: function (input) { return postJson({ api: "adminList", pin: input.pin }); },
+    markWish: function (input) { return postJson({ api: "markWish", pin: input.pin, id: input.id, mark: input.mark }); },
+    setSpotlight: function (input) { return postJson({ api: "setSpotlight", pin: input.pin, id: input.id }); },
+    clearNames: function (input) { return postJson({ api: "clearNames", pin: input.pin }); }
   };
   function runner(ok, fail) {
     var api = {
@@ -498,7 +538,7 @@
       if (name === "write") setTimeout(function () { $("wishInput").focus({ preventScroll: true }); }, 60);
       if (name === "admin") { $("adminTally").textContent = String(state.wishes.length); refresh(); showAdminLock(); }
       if (name === "admin" || name === "pick") startAdminPolling(); else stopAdminPolling();
-      if (name !== "pick") closeConfirm();
+      closeConfirm();
     }
 
     /* ---------- 관리자: 암호, 1차 후보, 선정 화면 ---------- */
@@ -571,7 +611,9 @@
         var li = document.createElement("li"), b = document.createElement("button");
         b.type = "button"; b.className = "cand" + (w.mark ? " on" : "") + (w.mark === PICKED ? " picked" : "");
         b.setAttribute("data-cand", w.id); b.setAttribute("aria-pressed", w.mark ? "true" : "false");
-        b.appendChild(dot(w.category)); b.appendChild(span("txt", w.text)); b.appendChild(span("tag", w.mark || "＋"));
+        b.appendChild(dot(w.category)); b.appendChild(span("txt", w.text));
+        if (w.name) b.appendChild(span("who", w.name));
+        b.appendChild(span("tag", w.mark || "＋"));
         li.appendChild(b); list.appendChild(li);
       });
       var empty = $("candEmpty");
@@ -612,25 +654,36 @@
       $("pickNow").hidden = !admin.spotlight;
       $("pickNowText").textContent = admin.spotlight ? admin.spotlight.text : "";
     }
-    var confirmId = "";
-    function closeConfirm() { $("confirmDlg").hidden = true; confirmId = ""; }
+    var confirmAction = null;
+    function openConfirm(question, text, onYes) {
+      confirmAction = onYes;
+      $("confirmQ").textContent = question;
+      $("confirmText").textContent = text;
+      $("confirmDlg").hidden = false;
+      $("confirmYes").focus();
+    }
+    function closeConfirm() { $("confirmDlg").hidden = true; confirmAction = null; }
     $("pickGrid").addEventListener("click", function (e) {
       var b = e.target.closest("[data-pick]"); if (!b) return;
       var id = b.getAttribute("data-pick");
       var item = admin.list.filter(function (w) { return w.id === id; })[0]; if (!item) return;
-      confirmId = id;
-      $("confirmText").textContent = item.text;
-      $("confirmDlg").hidden = false;
-      $("confirmYes").focus();
+      openConfirm("화면에 띄우시겠습니까?", item.text, function () {
+        admin.busy = true;
+        adminCall("setSpotlight", { id: id }).then(function (res) { admin.busy = false; if (res && res.ok) toast("화면에 띄웠어요"); });
+      });
     });
     $("confirmNo").addEventListener("click", closeConfirm);
     $("confirmDlg").addEventListener("click", function (e) { if (e.target === $("confirmDlg")) closeConfirm(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("confirmDlg").hidden) closeConfirm(); });
     $("confirmYes").addEventListener("click", function () {
-      var id = confirmId; if (!id) return;
-      closeConfirm();
-      admin.busy = true;
-      adminCall("setSpotlight", { id: id }).then(function (res) { admin.busy = false; if (res && res.ok) toast("화면에 띄웠어요"); });
+      var action = confirmAction; closeConfirm();
+      if (action) action();
+    });
+    $("clearNamesBtn").addEventListener("click", function () {
+      openConfirm("이름을 모두 지울까요?", "시트의 이름과 동의 기록이 모두 지워지고, 되돌릴 수 없어요.", function () {
+        admin.busy = true;
+        adminCall("clearNames").then(function (res) { admin.busy = false; if (res && res.ok) toast("이름을 모두 지웠어요"); });
+      });
     });
     $("pickClear").addEventListener("click", function () {
       admin.busy = true;
@@ -655,7 +708,7 @@
         counter.classList.toggle("full", n >= MAX_LEN);
       };
       input.addEventListener("input", update); update();
-      input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("writeForm").requestSubmit(); } });
+      input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); input === $("wishInput") ? $("hopeInput").focus() : $("nameInput").focus(); } });
     }
     bindCounter($("wishInput"), $("wishCount"));
     bindCounter($("hopeInput"), $("hopeCount"));
@@ -665,14 +718,17 @@
       if (state.submitting) return;
       var wish = $("wishInput").value.replace(/\s+/g, " ").trim();
       var hope = $("hopeInput").value.replace(/\s+/g, " ").trim();
+      var name = $("nameInput").value.replace(/\s+/g, " ").trim();
       if (!wish && !hope) { $("formError").textContent = "소망이나 희망 중 한 칸은 적어주세요."; $("wishInput").focus(); return; }
+      if (!name) { $("formError").textContent = "이름을 적어주세요."; $("nameInput").focus(); return; }
+      if (!$("consentInput").checked) { $("formError").textContent = "개인정보 수집·이용에 동의해 주세요."; $("consentInput").focus(); return; }
       $("formError").textContent = "";
       state.submitting = true;
       var button = $("submitBtn");
       button.disabled = true; button.textContent = "꽃 피우는 중…";
-      api("submitWish", { wish: wish, hope: hope }).then(function (res) {
+      api("submitWish", { wish: wish, hope: hope, name: name, consent: true }).then(function (res) {
         if (!res || !res.ok) { $("formError").textContent = (res && res.message) || "저장하지 못했어요. 다시 눌러주세요."; return; }
-        $("wishInput").value = ""; $("hopeInput").value = "";
+        $("wishInput").value = ""; $("hopeInput").value = ""; $("nameInput").value = ""; $("consentInput").checked = false;
         $("wishInput").dispatchEvent(new Event("input")); $("hopeInput").dispatchEvent(new Event("input"));
         applyWishes(res.wishes, res.newIds || []);
         go("tree");
@@ -709,11 +765,13 @@
       var el = $("spot");
       state.spotlight = sp && sp.id && sp.text ? sp : null;
       if (!state.spotlight) { el.hidden = true; el.removeAttribute("data-key"); return; }
-      var key = sp.id + ":" + sp.at;
+      var key = sp.id + ":" + sp.at + ":" + (sp.name || "");
       if (el.getAttribute("data-key") === key) return;     // 이미 떠 있는 문구
       el.setAttribute("data-key", key);
       $("spotCat").textContent = sp.category === "희망" ? "희망" : "소망";
       $("spotText").textContent = sp.text;
+      $("spotName").textContent = sp.name ? "— " + sp.name : "";
+      $("spotName").hidden = !sp.name;
       el.style.setProperty("--petal", COLORS[sp.category] || COLORS["소망"]);
       el.hidden = false;
       fitSpotlight();
