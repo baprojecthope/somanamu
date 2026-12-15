@@ -171,6 +171,13 @@
     .pick .cat{display:inline-flex;align-items:center;gap:6px;font:700 17px var(--hand);color:var(--graphite-2)}
     .pick .txt{font:700 clamp(25px,3.4vw,34px)/1.35 var(--hand);word-break:keep-all;overflow-wrap:anywhere}
     .pick .badge{font:700 15px var(--hand);color:var(--graphite-2);min-height:1.2em}
+    .pick-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:14px auto 0}
+    .pick-tabs button{font-size:20px;padding:8px 22px}
+    .pick-tabs b{margin-left:6px}
+    .pick-hint{text-align:center;font:700 17px/1.6 var(--hand);color:var(--graphite-2);margin:10px 16px 0;word-break:keep-all}
+    .pick .star{position:absolute;top:10px;right:16px;font:700 30px var(--hand);color:#cfc5b3}
+    .pick.fav{background:#fff1d2}
+    .pick.fav .star{color:#dc9a2e}
     .pick.shown{background:#eef3dc}
     .pick.onair{background:#dfe9cb}
     .pick.onair::before{border-color:var(--graphite);border-width:3px}
@@ -377,14 +384,15 @@
       <header class="screen-head">
         <button class="link back" type="button" data-go="admin">← 관리자</button>
         <div class="title"><span class="kicker">OUR WISHES</span><h1 id="pickTitle">마음에 닿은 문구를 골라주세요</h1></div>
-        <div class="actions"><span class="tally">후보 <strong id="pickCount">0</strong>개</span></div>
       </header>
+      <div class="pick-tabs seg"><button type="button" data-pick-tab="cand" aria-pressed="true">후보<b id="pickCandCount">0</b></button><button type="button" data-pick-tab="mine" aria-pressed="false">★ 내가 고른 것<b id="pickMineCount">0</b></button></div>
+      <p class="pick-hint" id="pickHint"></p>
       <div class="pick-now" id="pickNow" hidden>
         <span>지금 화면에 떠 있어요 · <strong id="pickNowText"></strong></span>
         <button class="btn small" type="button" id="pickClear">화면에서 내리기</button>
       </div>
       <div class="pick-grid" id="pickGrid"></div>
-      <p class="pick-empty" id="pickEmpty" hidden>아직 후보가 없어요.<br>관리자 모드의 ‘1차 후보 고르기’에서 먼저 골라주세요.</p>
+      <p class="pick-empty" id="pickEmpty" hidden></p>
     </section>
   </main>
 
@@ -543,8 +551,9 @@
 
     /* ---------- 관리자: 암호, 1차 후보, 선정 화면 ---------- */
     // 암호는 서버가 확인합니다. 맞으면 이 탭을 닫을 때까지 기억합니다.
-    var CANDIDATE = "후보", PICKED = "선정";
-    var admin = { pin: "", list: [], spotlight: null, filter: "all", after: "", timer: null, busy: false };
+    var CANDIDATE = "후보", FAV = "고름", PICKED = "선정";
+    var admin = { pin: "", list: [], spotlight: null, filter: "all", after: "", timer: null, busy: false, pickOrder: [], pickTab: "cand", pending: 0, chain: Promise.resolve() };
+    try { admin.pickTab = sessionStorage.getItem("somanamu-pick-tab") === "mine" ? "mine" : "cand"; } catch (e) {}
     try { admin.pin = sessionStorage.getItem("somanamu-admin-pin") || ""; } catch (e) {}
 
     function showAdminLock() {
@@ -564,6 +573,7 @@
       }
       admin.list = Array.isArray(res.wishes) ? res.wishes : [];
       admin.spotlight = res.spotlight || null;
+      admin.pickOrder = Array.isArray(res.pickOrder) ? res.pickOrder : [];
       if (/^https:\/\/docs\.google\.com\//.test(res.sheetUrl || "")) $("sheetLink").href = res.sheetUrl;
       renderCandidates(); renderPick();
       return true;
@@ -580,7 +590,7 @@
       stopAdminPolling();
       if (!admin.pin) return;
       adminCall("adminList");
-      admin.timer = setInterval(function () { if (!document.hidden && admin.pin && !admin.busy) api("adminList", { pin: admin.pin }).then(function (res) { if (!admin.busy) applyAdmin(res); }, function () {}); }, 8000);
+      admin.timer = setInterval(function () { if (!document.hidden && admin.pin && !admin.busy && !admin.pending) api("adminList", { pin: admin.pin }).then(function (res) { if (!admin.busy && !admin.pending) applyAdmin(res); }, function () {}); }, 8000);
     }
     function stopAdminPolling() { if (admin.timer) clearInterval(admin.timer); admin.timer = null; }
 
@@ -603,7 +613,7 @@
     function span(cls, text) { var el = document.createElement("span"); el.className = cls; el.textContent = text; return el; }
 
     function renderCandidates() {
-      var marked = admin.list.filter(function (w) { return w.mark === CANDIDATE || w.mark === PICKED; });
+      var marked = admin.list.filter(function (w) { return w.mark === CANDIDATE || w.mark === FAV || w.mark === PICKED; });
       $("candCount").textContent = String(marked.length);
       var rows = admin.filter === "on" ? marked : admin.list;
       var list = $("candList"); list.textContent = "";
@@ -637,23 +647,72 @@
     });
 
     function renderPick() {
-      var rows = admin.list.filter(function (w) { return w.mark === CANDIDATE || w.mark === PICKED; });
       var liveId = admin.spotlight && admin.spotlight.id;
-      $("pickCount").textContent = String(rows.length);
-      $("pickEmpty").hidden = rows.length > 0;
+      var cands = admin.list.filter(function (w) { return w.mark === CANDIDATE || w.mark === FAV || w.mark === PICKED; });
+      var rank = function (w) { var i = admin.pickOrder.indexOf(w.id); return i < 0 ? 1e6 + admin.list.indexOf(w) : i; };
+      // 내가 고른 것: 지금 화면에 뜬 것 → 아직 소개 안 한 것(고른 순서) → 소개한 것
+      var mine = cands.filter(function (w) { return w.mark === FAV || w.mark === PICKED; }).sort(function (x, y) {
+        var gx = x.id === liveId ? 0 : (x.mark === PICKED ? 2 : 1), gy = y.id === liveId ? 0 : (y.mark === PICKED ? 2 : 1);
+        return gx - gy || rank(x) - rank(y);
+      });
+      // 후보: ★ 고른 것(고른 순서) → 아직 안 고른 것 → 소개한 것
+      var candGroup = function (w) { return w.mark === FAV ? 0 : (w.mark === PICKED ? 2 : 1); };
+      var candRows = cands.slice().sort(function (x, y) {
+        var gx = candGroup(x), gy = candGroup(y);
+        return gx - gy || (gx === 1 ? admin.list.indexOf(x) - admin.list.indexOf(y) : rank(x) - rank(y));
+      });
+      var onMine = admin.pickTab === "mine", rows = onMine ? mine : candRows;
+      $("pickCandCount").textContent = String(cands.length);
+      $("pickMineCount").textContent = String(mine.length);
+      Array.prototype.forEach.call(document.querySelectorAll("[data-pick-tab]"), function (el) { el.setAttribute("aria-pressed", el.getAttribute("data-pick-tab") === admin.pickTab ? "true" : "false"); });
+      $("pickHint").textContent = onMine ? "문구를 누르면 화면에 띄울지 물어봐요." : "마음에 드는 문구를 눌러 ★로 골라 두세요. 고른 문구는 앞으로 모이고, ‘★ 내가 고른 것’에서 화면에 띄워요.";
+      var empty = $("pickEmpty"); empty.hidden = rows.length > 0; empty.textContent = "";
+      (onMine ? ["아직 ★로 고른 문구가 없어요.", "‘후보’에서 먼저 골라주세요."] : ["아직 후보가 없어요.", "관리자 모드의 ‘1차 후보 고르기’에서 먼저 골라주세요."]).forEach(function (line, i) {
+        if (i) empty.appendChild(document.createElement("br")); empty.appendChild(document.createTextNode(line));
+      });
       var grid = $("pickGrid"); grid.textContent = "";
       rows.forEach(function (w) {
+        var starred = w.mark === FAV || w.mark === PICKED;
         var b = document.createElement("button");
-        b.type = "button"; b.className = "pick" + (w.mark === PICKED ? " shown" : "") + (w.id === liveId ? " onair" : "");
+        b.type = "button"; b.className = "pick" + (starred && !onMine ? " fav" : "") + (w.mark === PICKED ? " shown" : "") + (w.id === liveId ? " onair" : "");
         b.setAttribute("data-pick", w.id);
+        if (!onMine) { b.setAttribute("aria-pressed", starred ? "true" : "false"); b.appendChild(span("star", starred ? "★" : "☆")); }
         var cat = span("cat", ""); cat.appendChild(dot(w.category)); cat.appendChild(document.createTextNode(w.category));
         b.appendChild(cat); b.appendChild(span("txt", w.text));
-        b.appendChild(span("badge", w.id === liveId ? "지금 화면에 떠 있어요" : (w.mark === PICKED ? "소개했어요 ✓" : "")));
+        b.appendChild(span("badge", w.id === liveId ? "지금 화면에 떠 있어요" : (w.mark === PICKED ? "소개했어요 ✓" : (onMine ? "누르면 화면에 띄워요" : (starred ? "★ 골랐어요" : "눌러서 고르기")))));
         grid.appendChild(b);
       });
       $("pickNow").hidden = !admin.spotlight;
       $("pickNowText").textContent = admin.spotlight ? admin.spotlight.text : "";
     }
+    // ★ 고르기: 바로 화면에 반영하고, 서버 저장은 차례대로(마지막 응답만 화면에 반영)
+    function queueMark(id, mark) {
+      admin.pending++;
+      admin.chain = admin.chain.then(function () {
+        return api("markWish", { pin: admin.pin, id: id, mark: mark }).then(function (res) {
+          admin.pending--;
+          if (!res || !res.ok) { if (!applyAdmin(res) && !(res && res.denied)) toast((res && res.message) || "반영하지 못했어요. 다시 눌러주세요."); if (!admin.pending) adminCall("adminList"); }
+          else if (!admin.pending) applyAdmin(res);
+        }, function () {
+          admin.pending--; toast("연결이 잠시 불안정해요. 다시 눌러주세요."); if (!admin.pending) adminCall("adminList");
+        });
+      });
+    }
+    function toggleFav(item) {
+      if (item.mark === PICKED) { toast("이미 소개한 문구예요"); return; }
+      var next = item.mark === FAV ? CANDIDATE : FAV;
+      item.mark = next;
+      admin.pickOrder = admin.pickOrder.filter(function (x) { return x !== item.id; });
+      if (next === FAV) admin.pickOrder.push(item.id);
+      renderPick(); renderCandidates();
+      queueMark(item.id, next);
+    }
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-pick-tab]"); if (!t) return;
+      admin.pickTab = t.getAttribute("data-pick-tab") === "mine" ? "mine" : "cand";
+      try { sessionStorage.setItem("somanamu-pick-tab", admin.pickTab); } catch (err) {}
+      renderPick(); window.scrollTo(0, 0);
+    });
     var confirmAction = null;
     function openConfirm(question, text, onYes) {
       confirmAction = onYes;
@@ -667,9 +726,10 @@
       var b = e.target.closest("[data-pick]"); if (!b) return;
       var id = b.getAttribute("data-pick");
       var item = admin.list.filter(function (w) { return w.id === id; })[0]; if (!item) return;
+      if (admin.pickTab !== "mine") { toggleFav(item); return; }
       openConfirm("화면에 띄우시겠습니까?", item.text, function () {
         admin.busy = true;
-        admin.spotlight = { id: id, text: item.text, category: item.category }; renderPick(); toast("화면에 띄우는 중…");   /* 누르자마자 태블릿에 먼저 표시 */ adminCall("setSpotlight", { id: id }).then(function (res) { admin.busy = false; if (res && res.ok) toast("화면에 띄웠어요"); else adminCall("adminList"); });
+        item.mark = PICKED; admin.spotlight = { id: id, text: item.text, category: item.category }; renderPick(); toast("화면에 띄우는 중…");   /* 누르자마자 태블릿에 먼저 표시 */ adminCall("setSpotlight", { id: id }).then(function (res) { admin.busy = false; if (res && res.ok) toast("화면에 띄웠어요"); else adminCall("adminList"); });
       });
     });
     $("confirmNo").addEventListener("click", closeConfirm);
