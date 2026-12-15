@@ -226,7 +226,7 @@
 <body>
   <svg class="svg-defs" aria-hidden="true" focusable="false">
     <filter id="pencil-ui" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
-    <filter id="crayon-ui" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="6" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="2" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3 0 0 0 2.35" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter>
+    <filter id="crayon-edge" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="6" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="crayon-ui" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="6" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="2" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3 0 0 0 2.35" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter>
   </svg>
 
   <main>
@@ -243,7 +243,7 @@
           <g transform="translate(82 24) scale(.7)" fill="#edbb70"><ellipse cy="-7" rx="4.5" ry="7"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(72)"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(144)"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(216)"/><ellipse cy="-7" rx="4.5" ry="7" transform="rotate(288)"/><circle r="3" fill="#fbf3dc"/></g>
         </g>
         <g fill="none" stroke="#4a423a" stroke-width="1.6" stroke-linecap="round" opacity=".7" filter="url(#pencil-ui)">
-          <path d="M35 41 A46 30 0 1 1 125 41 A26 18 0 1 1 94 72.5 A46 30 0 0 1 66 72.5 A26 18 0 1 1 35 41 Z" opacity=".55"/><path d="M28 114 C60 106 100 106 132 114"/>
+          </g><g fill="none" stroke="#4a423a" stroke-width="1.6" stroke-linejoin="round" opacity=".6" filter="url(#crayon-edge)"><path d="M34 43.8 A46 30 0 0 1 126 43.8 A26 18 0 0 1 94.5 72.5 A46 30 0 0 1 65.5 72.5 A26 18 0 0 1 34 43.8 Z"/></g><g fill="none" stroke="#4a423a" stroke-width="1.6" stroke-linecap="round" opacity=".7" filter="url(#pencil-ui)"><path d="M28 114 C60 106 100 106 132 114"/>
         </g>
       </svg>
       <span class="kicker">WITH CARE, WITH HOPE</span>
